@@ -250,7 +250,7 @@
         if (val('region') === 'nonmetro' || val('region') === 'decline') document.getElementById('g1').checked = true;
         if (eraHint) eraHint.textContent = '2027년 1월 1일 이후 출생아부터 아이맞이지원금(첫째 1,000만 원)과 아동기본수당(월 20만 원)으로 바뀝니다. 2027년 예산 확정·법 개정 후 7월 시행 예정입니다.';
         if (rankHint) rankHint.textContent = '아이맞이지원금은 첫째 1,000만, 둘째 1,200만, 셋째 이상 1,500만 원입니다.';
-        if (typeHint) typeHint.textContent = '아동기본수당은 기본지역 월 20만 원, 우대지역 월 30만 원이고, 아이맞이지원금은 우대지역에 500만 원이 더해집니다. 우대지역 목록은 아직 고시 전입니다.';
+        if (typeHint) typeHint.textContent = '아동기본수당은 기본지역 월 20만 원, 우대지역 월 30만 원이고 아이맞이지원금은 우대지역에 500만 원이 더해집니다. 우대지역 최종 명단은 아직 고시 전이며, 지방우대지수 3·4권역(인구감소지역 92곳 포함)이 기준이 될 예정입니다. 서울·경기 대부분은 기본지역이고, 지역 목록은 아래 안내에서 확인하세요.';
         document.getElementById('b-gift').checked = false;
         document.getElementById('b-gift').disabled = true;
       } else {
@@ -262,7 +262,7 @@
         document.getElementById('g3').disabled = false;
         if (eraHint) eraHint.textContent = '2026년 출생아는 첫만남이용권·부모급여·아동수당이 그대로 적용됩니다.';
         if (rankHint) rankHint.textContent = '첫만남이용권은 첫째 200만 원, 둘째부터 300만 원입니다.';
-        if (typeHint) typeHint.textContent = '아동수당 월액이 수도권 10만 원, 수도권 외 10만 5,000원, 인구감소지역 11만 원, 특별지역 12만 원으로 달라집니다.';
+        if (typeHint) typeHint.textContent = '아동수당 월액이 수도권 10만 원, 수도권 외 10만 5,000원, 인구감소지역 11만 원, 특별지역 12만 원으로 달라집니다. 인천 강화·옹진, 경기 가평·연천은 수도권이지만 인구감소지역 기준입니다.';
         document.getElementById('b-gift').disabled = false;
       }
     }
