@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출산예정일·임신주수 계산기 (산전 검사 일정 포함) | 맘케어 계산기</title>
+<meta name="description" content="마지막 생리 시작일이나 출산예정일을 입력하면 현재 임신 주수, 임신 시기, 남은 날짜와 주수별 산전 검사 일정을 날짜로 보여 줍니다.">
+<link rel="canonical" href="https://jychoi347-beep.github.io/momcare-calc/calculators/duedate.html">
+<meta name="theme-color" content="#0f8f7c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="맘케어 계산기">
+<meta property="og:title" content="출산예정일·임신주수 계산기 (산전 검사 일정 포함) | 맘케어 계산기">
+<meta property="og:description" content="마지막 생리 시작일이나 출산예정일을 입력하면 현재 임신 주수, 임신 시기, 남은 날짜와 주수별 산전 검사 일정을 날짜로 보여 줍니다.">
+<meta property="og:url" content="https://jychoi347-beep.github.io/momcare-calc/calculators/duedate.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f8f7c'/%3E%3Cpath d='M32 48C18 39 13 32 13 25.5 13 20 17.3 16 22.4 16c3.6 0 7 2 9.6 5.3C34.6 18 38 16 41.6 16 46.7 16 51 20 51 25.5 51 32 46 39 32 48z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f8f7c'/%3E%3Cpath d='M32 48C18 39 13 32 13 25.5 13 20 17.3 16 22.4 16c3.6 0 7 2 9.6 5.3C34.6 18 38 16 41.6 16 46.7 16 51 20 51 25.5 51 32 46 39 32 48z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- Google AdSense: 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 실제 게시자 ID로 바꾸세요. -->
+<!--
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "출산예정일은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "마지막 생리 시작일(LMP)에 280일(40주)을 더하는 네겔레 법칙으로 계산합니다. 배란일을 정확히 아는 경우에는 배란일(수정 추정일)에 266일을 더하면 더 정확합니다. 이 계산기는 마지막 생리 시작일과 예정일 역산 두 가지 방식을 지원합니다."}}, {"@type": "Question", "name": "초음파에서 예정일이 바뀌었어요. 어느 쪽을 기준으로 해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "임신 초기(14주 이전) 초음파로 측정한 태아 크기(머리엉덩이 길이)가 마지막 생리 기준보다 정확합니다. 병원에서 조정한 예정일을 계산기에 그대로 입력하면 이후 주수와 검사 일정이 그 기준으로 다시 계산됩니다."}}, {"@type": "Question", "name": "임신 주수는 언제부터 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "마지막 생리 시작일을 0주 0일로 보고 셉니다. 실제 수정은 그보다 약 2주 뒤에 일어나지만, 산부인과에서는 국제 표준에 따라 마지막 생리 시작일 기준으로 주수를 표시합니다."}}, {"@type": "Question", "name": "1차 기형아 검사는 꼭 11~13주에 해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "목덜미투명대(NT)를 재는 검사는 11주 0일부터 13주 6일 사이에만 가능합니다. 14주가 지나면 목 주변 액체가 흡수되어 측정할 수 없으므로, 이 시기를 놓치면 다른 선별검사(쿼드 검사, NIPT)로 대체해야 합니다. 병원 예약을 미리 잡아 두세요."}}, {"@type": "Question", "name": "백일해 백신은 왜 임신 중에 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "신생아는 백일해 예방접종을 시작하기 전까지 매우 위험한 시기입니다. 임신 27~36주에 산모가 Tdap 백신을 맞으면 태반을 통해 항체가 태아에게 전달되어 출생 직후 몇 달을 보호합니다. 임신할 때마다 접종하는 것이 권고됩니다."}}, {"@type": "Question", "name": "예정일을 넘겼는데 괜찮나요?", "acceptedAnswer": {"@type": "Answer", "text": "산모의 절반 정도는 예정일 이후에 분만합니다. 다만 41주가 넘으면 태아 위험이 높아질 수 있어 의료진이 유도분만 시점을 결정합니다. 예정일이 지났다면 정기 진찰 간격을 지키고 태동을 세심히 확인하세요."}}]}</script>
+</head>
+<body data-page="due">
+<a class="visually-hidden" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../index.html" aria-label="맘케어 계산기 홈">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 6.6a5.5 5.5 0 0 0-7.8 0L12 7.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+      <span>맘케어 계산기<small>임신·출산 지원금 계산</small></span>
+    </a>
+    <nav class="nav-main" aria-label="주요 메뉴">
+      <a href="../index.html#calculators">계산기</a>
+      <a href="../guides/support-2026.html">가이드</a>
+      <a href="../guides/regional-support.html">지역별 지원금</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+<div class="toolstrip">
+  <div class="wrap">
+    <ul><li><a href="../calculators/duedate.html" aria-current="page">출산예정일</a></li><li><a href="../calculators/benefits.html">지원금 총액</a></li><li><a href="../calculators/leave.html">육아휴직급여</a></li><li><a href="../calculators/tax.html">취득세 감면</a></li><li><a href="../calculators/budget.html">출산준비 예산</a></li></ul>
+  </div>
+</div>
+<main id="main">
+<div class="wrap" style="padding-top:36px">
+  <nav aria-label="위치" style="font-size:.84rem;color:#66787f;margin-bottom:10px">
+    <a href="../index.html">홈</a> <span aria-hidden="true">›</span> 출산예정일·임신 주수 계산기
+  </nav>
+  <h1>출산예정일 · 임신 주수 계산기</h1>
+  <p class="lead" style="color:#3d545f">마지막 생리 시작일(또는 출산예정일)을 넣으면 오늘 기준 임신 주수와 남은 날짜, 그리고 주수별 산전 검사 일정을 실제 날짜로 보여 줍니다.</p>
+
+  <div class="calc-layout" style="margin-top:28px">
+    <form class="calc-panel" id="due-form" novalidate>
+      <div class="field">
+        <label for="due-mode">계산 기준</label>
+        <select id="due-mode">
+          <option value="lmp" selected>마지막 생리 시작일로 계산</option>
+          <option value="edd">출산예정일로 계산(역산)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="due-date">기준 날짜</label>
+        <input type="date" id="due-date" required>
+        <span class="hint" id="due-hint"></span>
+      </div>
+      <div class="field">
+        <button class="btn block" type="submit">주수와 검사 일정 계산하기</button>
+      </div>
+      <p class="disclaimer" style="margin:14px 0 0">입력한 날짜는 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
+    </form>
+
+    <div class="result" aria-live="polite">
+      <div id="due-result">
+        <div class="empty">기준 날짜를 선택하면 임신 주수와 산전 검사 일정이 여기에 표시됩니다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="narrow" style="padding-top:40px">
+  <h2>임신 주수는 어떻게 계산하나요?</h2>
+  <p>산부인과에서 쓰는 임신 주수는 <strong>마지막 생리 시작일을 0주 0일</strong>로 놓고 셉니다. 배란과 수정은 보통 생리 시작일로부터 약 2주 뒤에 일어나지만, 수정 날짜를 정확히 알기 어렵기 때문에 국제적으로 마지막 생리 시작일을 기준으로 삼습니다. 그래서 임신 4주라는 말은 실제 수정 후 약 2주가 지났다는 뜻입니다.</p>
+  <p>출산예정일은 마지막 생리 시작일에 <strong>280일(40주)</strong>을 더해 구합니다. 이를 네겔레 법칙이라고 합니다. 배란일을 정확히 알고 있다면 배란일(수정 추정일)에 266일을 더하는 편이 더 정확합니다. 이 계산기는 마지막 생리 시작일과 출산예정일 역산 두 가지 방식을 지원하므로, 병원에서 받은 예정일을 그대로 넣어도 됩니다.</p>
+
+  <h3>초음파로 예정일이 조정될 수 있습니다</h3>
+  <p>임신 14주 이전 초음파에서 잰 태아의 머리엉덩이 길이(CRL)는 마지막 생리 기준보다 실제 임신 기간을 더 잘 반영합니다. 생리 주기가 불규칙하거나 배란일이 늦었다면 병원에서 예정일을 조정합니다. 조정된 예정일을 이 계산기에 입력하면 이후 주수와 검사 일정이 그 기준으로 다시 계산됩니다. 두 값이 5일 이상 차이 나면 병원에서 조정한 날짜를 따르는 것이 일반적입니다.</p>
+
+  <h2>임신 시기 구분과 주수별 병원 방문 주기</h2>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>구분</th><th>주수</th><th>특징과 진찰 주기</th></tr></thead>
+      <tbody>
+        <tr><td><strong>임신 초기</strong> (1삼분기)</td><td>0~13주 6일</td><td>입덧과 피로가 심한 시기. 28주까지 4주에 한 번 진찰</td></tr>
+        <tr><td><strong>임신 중기</strong> (2삼분기)</td><td>14~27주 6일</td><td>입덧이 줄고 태동을 느끼기 시작. 정밀초음파·당뇨 검사 시기</td></tr>
+        <tr><td><strong>임신 후기</strong> (3삼분기)</td><td>28주 이후</td><td>36주까지 2주에 한 번, 37주 이후 매주 진찰</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>주수별 산전 검사, 무엇을 언제 받나요?</h2>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>검사</th><th class="num">시기</th><th>목적</th></tr></thead>
+      <tbody>
+        <tr><td>첫 산전검사(혈액·소변·초음파)</td><td class="num">6~8주</td><td>태낭·심박동 확인, 혈액형·풍진·B형간염·매독 등 기초 검사</td></tr>
+        <tr><td>1차 기형아 선별검사(목덜미투명대)</td><td class="num">11~13주</td><td>다운증후군 등 염색체 이상 위험도 선별. 13주 6일을 넘기면 측정 불가</td></tr>
+        <tr><td>2차 기형아 선별검사(쿼드 검사)</td><td class="num">15~20주</td><td>신경관 결손과 염색체 이상 위험도 확인</td></tr>
+        <tr><td>중기 정밀초음파</td><td class="num">20~24주</td><td>태아 장기·구조, 태반 위치, 양수 양 확인</td></tr>
+        <tr><td>임신성 당뇨·빈혈 검사</td><td class="num">24~28주</td><td>50g 포도당 부하검사, 혈색소 검사</td></tr>
+        <tr><td>백일해(Tdap) 예방접종</td><td class="num">27~36주</td><td>태반을 통해 신생아에게 항체 전달</td></tr>
+        <tr><td>B군 연쇄상구균(GBS) 검사</td><td class="num">35~37주</td><td>분만 중 신생아 감염 예방</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="disclaimer">검사 시기와 항목은 산모·태아 상태, 병원 방침, 다태아 여부에 따라 달라집니다. 위 표는 일반적인 권고 일정이며, 실제 일정은 담당 의료진이 결정합니다.</p>
+
+  <h2>이 계산기를 활용하는 방법</h2>
+  <ul>
+    <li><strong>검사 예약</strong> — 1차 기형아 검사는 11~13주에만 가능하므로, 예정일을 확인한 뒤 미리 예약해 두면 시기를 놓치지 않습니다.</li>
+    <li><strong>출산휴가 계획</strong> — 출산전후휴가는 90일(다태아 120일)이고 출산 후 45일(다태아 60일) 이상은 반드시 보장되어야 합니다. 계산 결과의 ‘출산전후휴가 가장 이른 시작일’을 참고해 회사와 일정을 조율하세요.</li>
+    <li><strong>산후조리원 예약</strong> — 인기 지역은 출산 3~4개월 전에 마감되므로, 주수가 확인되면 바로 상담을 받는 편이 좋습니다.</li>
+    <li><strong>지원금 신청</strong> — 출생신고와 함께 첫만남이용권·부모급여·아동수당을 신청하면 출생한 달부터 소급 지급됩니다. <a href="../calculators/benefits.html">지원금 계산기</a>에서 예상 금액을 먼저 확인해 보세요.</li>
+  </ul>
+
+  <div class="note warn">
+    <p><strong>의료 정보 안내.</strong> 이 페이지의 검사 일정은 일반적인 권고 사항을 정리한 참고 자료입니다. 진단이나 치료를 대신하지 않으며, 출혈·복통·태동 감소 등 이상 증상이 있으면 즉시 병원에 연락하세요.</p>
+  </div>
+</div>
+
+<section class="faq-section">
+<h2>자주 묻는 질문</h2>
+<details class="faq"><summary>출산예정일은 어떻게 계산하나요?</summary><div><p>마지막 생리 시작일(LMP)에 280일(40주)을 더하는 네겔레 법칙으로 계산합니다. 배란일을 정확히 아는 경우에는 배란일(수정 추정일)에 266일을 더하면 더 정확합니다. 이 계산기는 마지막 생리 시작일과 예정일 역산 두 가지 방식을 지원합니다.</p></div></details>
+<details class="faq"><summary>초음파에서 예정일이 바뀌었어요. 어느 쪽을 기준으로 해야 하나요?</summary><div><p>임신 초기(14주 이전) 초음파로 측정한 태아 크기(머리엉덩이 길이)가 마지막 생리 기준보다 정확합니다. 병원에서 조정한 예정일을 계산기에 그대로 입력하면 이후 주수와 검사 일정이 그 기준으로 다시 계산됩니다.</p></div></details>
+<details class="faq"><summary>임신 주수는 언제부터 세나요?</summary><div><p>마지막 생리 시작일을 0주 0일로 보고 셉니다. 실제 수정은 그보다 약 2주 뒤에 일어나지만, 산부인과에서는 국제 표준에 따라 마지막 생리 시작일 기준으로 주수를 표시합니다.</p></div></details>
+<details class="faq"><summary>1차 기형아 검사는 꼭 11~13주에 해야 하나요?</summary><div><p>목덜미투명대(NT)를 재는 검사는 11주 0일부터 13주 6일 사이에만 가능합니다. 14주가 지나면 목 주변 액체가 흡수되어 측정할 수 없으므로, 이 시기를 놓치면 다른 선별검사(쿼드 검사, NIPT)로 대체해야 합니다. 병원 예약을 미리 잡아 두세요.</p></div></details>
+<details class="faq"><summary>백일해 백신은 왜 임신 중에 맞나요?</summary><div><p>신생아는 백일해 예방접종을 시작하기 전까지 매우 위험한 시기입니다. 임신 27~36주에 산모가 Tdap 백신을 맞으면 태반을 통해 항체가 태아에게 전달되어 출생 직후 몇 달을 보호합니다. 임신할 때마다 접종하는 것이 권고됩니다.</p></div></details>
+<details class="faq"><summary>예정일을 넘겼는데 괜찮나요?</summary><div><p>산모의 절반 정도는 예정일 이후에 분만합니다. 다만 41주가 넘으면 태아 위험이 높아질 수 있어 의료진이 유도분만 시점을 결정합니다. 예정일이 지났다면 정기 진찰 간격을 지키고 태동을 세심히 확인하세요.</p></div></details>
+</section></main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>맘케어 계산기 <span style="font-weight:400">MomCare Calc</span></h4>
+        <p style="margin:0 0 10px">임신·출산·육아에 필요한 정부 지원금과 비용을 한 번에 계산하는 무료 도구 모음입니다. 복잡한 제도를 숫자로 확인하고 준비를 조금 더 가볍게 하세요.</p>
+        <p class="disclaimer" style="margin:0">모든 계산 결과는 공개된 법령과 정부 안내를 바탕으로 한 <strong>참고용 추정치</strong>입니다. 실제 지급 여부와 금액은 개인 상황, 지자체 조례, 법령 개정에 따라 달라질 수 있으며, 최종 확인은 복지로·정부24·관할 기관에서 하시기 바랍니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <ul><li><a href="../calculators/duedate.html">출산예정일</a></li><li><a href="../calculators/benefits.html">지원금 총액</a></li><li><a href="../calculators/leave.html">육아휴직급여</a></li><li><a href="../calculators/tax.html">취득세 감면</a></li><li><a href="../calculators/budget.html">출산준비 예산</a></li></ul>
+      </div>
+      <div>
+        <h4>사이트 안내</h4>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../guides/support-2026.html">2026~2027년 지원금 총정리</a></li>
+          <li><a href="../guides/regional-support.html">지역별 출산지원금</a></li>
+          <li><a href="../guides/prenatal-schedule.html">산전 검사 일정</a></li>
+          <li><a href="../guides/leave-guide.html">육아휴직 신청 가이드</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관·면책</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p style="margin:0 0 6px">© 2026 맘케어 계산기. 본 사이트는 개인이 운영하는 정보 제공 사이트이며, 정부 기관이나 의료 기관과 무관합니다.</p>
+      <p style="margin:0">정책 기준일 2026년 12월 9일 · 계산 기준과 출처는 각 도구 페이지에 표시되어 있습니다.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/regions.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
