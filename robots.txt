@@ -5,4 +5,4 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://jychoi347-beep.github.io/momcare-calc/sitemap.xml
+Sitemap: https://momcarecalc.com/sitemap.xml

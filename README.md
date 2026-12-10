@@ -1,8 +1,26 @@
-# 맘케어 계산기 (MomCare Calc)
+# 맘케어 계산기 (momcare-calc) 소스
 
-임신·출산·육아에 필요한 정부 지원금과 비용을 계산하는 무료 정적 사이트입니다.
-
-- 라이브: https://jychoi347-beep.github.io/momcare-calc/
-- 빌드 소스: 로컬 `webtools/_momcare_src/` (`python3 build.py`)의 결과물을 이 저장소에 배포합니다.
-- 모든 계산은 브라우저에서만 처리되며 서버로 전송되지 않습니다.
-- 계산 결과는 참고용 추정치입니다. 최종 확인은 복지로·정부24·관할 기관에서 하세요.
+- 배포(운영): GitHub Pages — **https://momcarecalc.com/** (커스텀 도메인, 2026-12-10 연결. Deploy from a branch: main / root, Enforce HTTPS)
+  - 도메인: Porkbun 등록 `momcarecalc.com`, DNS `A @ → 185.199.108~111.153`, `CNAME www → jychoi347-beep.github.io`
+  - 저장소 루트 `CNAME` 파일(`momcarecalc.com`)을 빌드가 생성 — Pages 커스텀 도메인 지정 역할
+  - 기존 주소 https://jychoi347-beep.github.io/momcare-calc/ 는 커스텀 도메인으로 리디렉션된다
+  - 저장소: https://github.com/jychoi347-beep/momcare-calc (public, main 브랜치 루트)
+  - `./deploy_github.sh` : 빌드 후 산출물을 저장소 main에 푸시 (코드 쓰기 권한 필요). 원격 main을 clone 해서 그 위에 산출물을 얹고 커밋하므로 README·웹 커밋이 보존되고, force push는 쓰지 않는다.
+  - Pages 설정은 API 토큰 권한이 없어 403이 나므로, 꺼져 있다면 저장소 Settings → Pages에서 브랜치를 직접 저장해야 한다.
+  - 이전 Netlify 사이트(https://momcare-calc.netlify.app)는 참고용으로 남겨 둠 (무료 크레딧 소진으로 추가 배포 불가)
+- 빌드: `python3 build.py` → `webtools/momcare-calc/` 생성, 사이트 주소는 `site_url.txt`
+  - 서브패스(`/momcare-calc/`) 배포를 전제로 모든 내부 링크는 상대경로, 404.html만 절대 URL
+- 페이지 본문: `pages/*.html` (공통 레이아웃은 `build.py`의 HEAD/FOOTER)
+- 공용 자산: `assets/app.js`, `assets/style.css` → 빌드 시 `momcare-calc/assets/`로 복사
+- 지자체 데이터: `data/regions.json`
+  - 생성: `data/build_regions.py` (원자료 `data/region_items_raw.json`, `data/region_totals_raw.json`)
+  - 원자료는 시·도·시·군·구 조례·지자체 안내를 2026년 9~11월에 확인해 정리한 것
+  - `agg` = 지자체 지원 합계(지급 전 기간), `short` = 출생 후 24개월 내 수령분
+  - 빌드 시 `momcare-calc/assets/regions.js`(`window.MOMCARE_REGIONS`)로 변환
+- 2026년 7월 전남·광주 통합으로 시·도는 16개, 시·군·구 230곳을 수록
+- 2027년 1월 1일 이후 출생아 기준(아이맞이지원금·아동기본수당)은 `assets/app.js`의 `nationalCalc()`에 반영
+- 문의 접수: 정적 호스팅이라 서버 양식을 쓰지 않고 GitHub 저장소 이슈로 안내 (`pages/contact.html`)
+- Google Search Console: 속성 `https://momcarecalc.com/` (URL 접두어, `jychoi347@gmail.com` 계정, 2026-12-10 추가). 12-09 등록한 `https://jychoi347-beep.github.io/momcare-calc/` 속성은 참고용으로 남아 있음
+  - 소유권 확인: HTML 태그 방식 — `build.py`의 HEAD에 `<meta name="google-site-verification" content="8I-fCgAabZ3AlREkvFikRmZHw_U6ezqpD1Qe8cCNIMc">` 상시 포함(모든 페이지에 들어감, 재빌드해도 유지)
+  - 사이트맵 `sitemap.xml` 제출 완료(14 URL) / robots.txt에서도 사이트맵 안내
+  - 배포 스크립트 `deploy_github.sh`는 `gh auth setup-git`으로 자격 증명을 잡아야 push가 된다(2026-12-09 403 발생 후 조치)
