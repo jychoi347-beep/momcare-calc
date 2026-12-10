@@ -1,6 +1,1 @@
-# ads.txt — Google AdSense 승인 후 아래 주석을 풀고 게시자 ID를 입력하세요.
-# 형식: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
-#
-# 예) google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
-#
-# 승인 전에는 비워 두어도 애드센스 심사에 영향이 없습니다.
+google.com, pub-3808568351700160, DIRECT, f08c47fec0942fa0
