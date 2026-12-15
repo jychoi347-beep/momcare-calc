@@ -402,7 +402,7 @@
         var key = (s ? s.short + ' ' + district.name : '');
         REGION_DATA.changes2027.forEach(function (c) {
           if (c.region === key) {
-            changeNote = '<div class="note warn"><strong>2027년 1월 1일 출생아부터 바뀝니다.</strong> ' + esc(c.change) + ' 위 계산의 지자체 금액은 2026년 조례 기준이므로, 2027년 출생아는 실제 금액이 더 클 수 있습니다.</div>';
+            changeNote = '<div class="note warn"><strong>' + esc(c.basis || '2027년 1월 1일 출생아부터 바뀝니다.') + '</strong> ' + esc(c.change) + ' 위 계산의 지자체 금액은 2026년 기준이므로, 2027년 이후 출생아·신청분은 실제 금액이 더 클 수 있습니다.</div>';
           }
         });
       }
