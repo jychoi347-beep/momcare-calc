@@ -391,3 +391,24 @@ table.region-table th:nth-child(3),table.region-table td:nth-child(3){width:41%}
 table.region-table th:nth-child(4),table.region-table td:nth-child(4){width:27%}
 table.region-table td{font-size:.8rem;line-height:1.55;vertical-align:top}
 table.region-table td .tag{display:inline-block;margin-top:4px;font-size:.7rem}
+
+/* ---------- 결과 보조: 하단 결과 바 · 다음 계산기 안내 (2026-12-15) ---------- */
+.result{scroll-margin-top:76px}
+.result-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:10px 16px;
+  font:inherit;font-size:.86rem;color:#fff;background:var(--brand-dark);border:0;border-radius:14px;
+  box-shadow:0 8px 24px rgba(22,38,46,.18);cursor:pointer}
+.result-bar strong{font-size:1.15rem}
+.result-bar[hidden]{display:none}
+@media (min-width:900px){.result-bar{display:none}}
+.next-cta{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.next-cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:700;font-size:.92rem}
+.next-cta a:hover{background:var(--brand);color:#fff;text-decoration:none}
+
+/* 아이폰 입력 확대(줌) 방지: 입력 글자 16px 이상 */
+.budget-item .money-input input,.budget-item .money-input.unit-man input{font-size:16px}
+input[type=date]{display:block;min-width:0;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input[aria-invalid="true"]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(227,100,63,.18)}
+@media (max-width:640px){.toolstrip a,.nav-main a,.pill-links a{display:inline-flex;align-items:center;min-height:44px}}

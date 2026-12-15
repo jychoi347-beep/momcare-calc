@@ -97,7 +97,20 @@
       if (dateEl.value) calc();
     });
     dateEl.addEventListener('change', calc);
-    form.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!dateEl.value) {
+        dateEl.setAttribute('aria-invalid', 'true');
+        dateEl.focus();
+        return;
+      }
+      calc();
+      var box = out.closest('.result') || out;
+      out.setAttribute('tabindex', '-1');
+      out.focus({ preventScroll: true });
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    dateEl.addEventListener('input', function () { dateEl.removeAttribute('aria-invalid'); });
 
     var d = todayMid();
     dateEl.max = fmtISO(addDays(d, 400));
@@ -120,6 +133,10 @@
 
       if (ga < -30) {
         setHTML(out, '<div class="empty">선택한 날짜가 오늘보다 많이 뒤에 있습니다. 마지막 생리 시작일 또는 출산예정일을 다시 확인해 주세요.</div>');
+        return;
+      }
+      if (ga > 308) {
+        setHTML(out, '<div class="empty">임신 44주(308일)를 넘는 날짜입니다. 기준 날짜와 방식을 다시 확인해 주세요.</div>');
         return;
       }
 
@@ -201,6 +218,9 @@
 
     /* 시·도 / 시·군·구 선택 */
     if (sidoSel) {
+      var ph = document.createElement('option');
+      ph.value = ''; ph.textContent = '시·도를 선택하세요';
+      sidoSel.appendChild(ph);
       SIDOS.forEach(function (s) {
         var o = document.createElement('option');
         o.value = s.code; o.textContent = s.name;
@@ -209,7 +229,7 @@
     }
     function currentSido() {
       for (var i = 0; i < SIDOS.length; i++) if (SIDOS[i].code === sidoSel.value) return SIDOS[i];
-      return SIDOS[0];
+      return null;
     }
     function currentDistrict() {
       var s = currentSido();
@@ -230,6 +250,7 @@
           sggSel.appendChild(o);
         });
       }
+      sggSel.disabled = !s;
     }
     if (sidoSel && sggSel) {
       fillSgg();
@@ -275,7 +296,7 @@
       var region = val('region') || 'metro';
       var care = val('care') || 'home';
       var fragile = !!(document.getElementById('b-fragile') && document.getElementById('b-fragile').checked);
-      var gift = !!(document.getElementById('b-gift') && document.getElementById('b-gift').checked) && e === '2026';
+      var gift = !!(document.getElementById('b-gift') && document.getElementById('b-gift').checked) && e === '2026' && (region === 'decline' || region === 'special');
       var voucher = 1000000 * fetus + (fragile ? 200000 : 0);
 
       if (e === '2026') {
@@ -399,7 +420,7 @@
 
       var changeNote = '';
       if ((district || s) && REGION_DATA.changes2027) {
-        var key = (s ? s.short + ' ' + district.name : '');
+        var key = (s && district) ? s.short + ' ' + district.name : '';
         var keyMetro = s ? s.name : '';
         REGION_DATA.changes2027.forEach(function (c) {
           if (c.region === key || (keyMetro && c.region === keyMetro)) {
@@ -448,7 +469,18 @@
       calc();
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+    var dueNoteText = '';
+    try {
+      var savedDue = localStorage.getItem('momcare.due');
+      if (savedDue && /^\d{4}-\d{2}-\d{2}$/.test(savedDue)) {
+        var is27 = savedDue >= '2027-01-01';
+        var el = document.getElementById(is27 ? 'e27' : 'e26');
+        if (el) el.checked = true;
+        dueNoteText = '출산예정일 ' + savedDue + ' 기준으로 ' + (is27 ? '2027년 제도(아이맞이지원금·아동기본수당)' : '2026년 제도(첫만남이용권·부모급여·아동수당)') + '를 골랐습니다.';
+      }
+    } catch (err) { /* 저장소를 쓸 수 없는 환경 무시 */ }
     syncEra();
+    if (dueNoteText && eraHint) eraHint.textContent = dueNoteText + ' ' + eraHint.textContent;
     calc();
   }
 
@@ -735,6 +767,67 @@
     calc();
   }
 
+  /* ---------------- 결과 보조(하단 결과 바 · 다음 계산기) ---------------- */
+  var BAR_LABEL = { due: '현재 주수', benefits: '2년 지원금', leave: '휴직급여 합계', tax: '취득세 합계', budget: '예산 합계' };
+  var NEXT_TOOL = {
+    due: ['benefits.html', '우리 아이 지원금 계산하기'],
+    benefits: ['leave.html', '육아휴직급여 계산하기'],
+    leave: ['benefits.html', '지원금 총액 계산하기'],
+    tax: ['budget.html', '출산준비 예산 계산하기'],
+    budget: ['benefits.html', '지원금 총액 계산하기']
+  };
+
+  function initResultAids(pg) {
+    var res = $('.result');
+    if (!res || !NEXT_TOOL[pg]) return;
+    var next = NEXT_TOOL[pg];
+
+    function ensureCta() {
+      var body = $('.result-body', res);
+      if (!body || $('.next-cta', res)) return;
+      var box = document.createElement('div');
+      box.className = 'next-cta';
+      var a = document.createElement('a');
+      a.href = next[0];
+      a.textContent = next[1] + ' →';
+      if (pg === 'due') {
+        a.addEventListener('click', function () {
+          try {
+            var d = document.getElementById('due-date');
+            var m = document.getElementById('due-mode');
+            var picked = d && d.value ? parseDate(d.value) : null;
+            if (picked) {
+              if (m && m.value === 'lmp') picked = addDays(picked, 280);
+              localStorage.setItem('momcare.due', fmtISO(picked));
+            }
+          } catch (err) { /* 저장 불가 환경 무시 */ }
+        });
+      }
+      box.appendChild(a);
+      body.appendChild(box);
+    }
+
+    var bar = document.createElement('button');
+    bar.type = 'button';
+    bar.className = 'result-bar';
+    bar.hidden = true;
+    document.body.appendChild(bar);
+
+    function sync() {
+      ensureCta();
+      var amt = $('.big-amount', res);
+      var below = !!amt && res.getBoundingClientRect().top > window.innerHeight * 0.75;
+      bar.hidden = !below;
+      if (amt) bar.innerHTML = '<span>' + BAR_LABEL[pg] + '</span><strong>' + esc(amt.textContent) + '</strong><span>보기 ↓</span>';
+    }
+
+    bar.addEventListener('click', function () { res.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    if (window.MutationObserver) new MutationObserver(sync).observe(res, { childList: true, subtree: true });
+    sync();
+  }
+
   /* ---------------- 실행 ---------------- */
   var page = document.body ? document.body.getAttribute('data-page') : '';
   if (page === 'due') initDue();
@@ -742,4 +835,5 @@
   else if (page === 'leave') initLeave();
   else if (page === 'tax') initTax();
   else if (page === 'budget') initBudget();
+  initResultAids(page);
 })();
