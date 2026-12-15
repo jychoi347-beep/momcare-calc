@@ -398,7 +398,7 @@
       }
 
       var changeNote = '';
-      if (district && REGION_DATA.changes2027) {
+      if ((district || s) && REGION_DATA.changes2027) {
         var key = (s ? s.short + ' ' + district.name : '');
         var keyMetro = s ? s.name : '';
         REGION_DATA.changes2027.forEach(function (c) {
