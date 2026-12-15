@@ -24,9 +24,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://momcarecalc.com/assets/og-momcare.png">
 <meta name="twitter:image:alt" content="맘케어 계산기 — 출산예정일·지원금·육아휴직·취득세 무료 계산">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f8f7c'/%3E%3Cpath d='M32 48C18 39 13 32 13 25.5 13 20 17.3 16 22.4 16c3.6 0 7 2 9.6 5.3C34.6 18 38 16 41.6 16 46.7 16 51 20 51 25.5 51 32 46 39 32 48z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f8f7c'/%3E%3Cpath d='M32 48C18 39 13 32 13 25.5 13 20 17.3 16 22.4 16c3.6 0 7 2 9.6 5.3C34.6 18 38 16 41.6 16 46.7 16 51 20 51 25.5 51 32 46 39 32 48z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=20261215b">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+<link rel="stylesheet" href="./assets/style.css?v=20261215c">
 <!-- Google AdSense (게시자 ID: pub-3808568351700160) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3808568351700160" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 (측정 ID: G-K50VH3E5XW) -->
@@ -37,29 +40,28 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-K50VH3E5XW');
 </script>
-
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "맘케어 계산기", "alternateName": "MomCare Calc", "url": "https://momcarecalc.com/", "inLanguage": "ko-KR", "description": "출산예정일·임신 주수, 정부·지자체 지원금, 육아휴직급여, 취득세 감면, 산후조리원 예산을 한 곳에서 계산합니다. 2026~2027년 기준."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "맘케어 계산기", "alternateName": "MomCare Calc", "url": "https://momcarecalc.com/", "inLanguage": "ko-KR", "description": "출산예정일·임신 주수, 정부·지자체 지원금, 육아휴직급여, 취득세 감면, 산후조리원 예산을 한 곳에서 계산합니다. 2026~2027년 기준.", "publisher": {"@type": "Organization", "name": "맘케어 계산기", "alternateName": "MomCare Calc", "url": "https://momcarecalc.com/", "logo": {"@type": "ImageObject", "url": "https://momcarecalc.com/assets/apple-touch-icon.png", "width": 180, "height": 180}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "계산 결과가 실제로 받는 금액과 다른데 왜 그런가요?", "acceptedAnswer": {"@type": "Answer", "text": "계산기는 공개된 법령의 금액 기준과 단순한 산식을 사용합니다. 실제 수령액은 통상임금 산정 방식, 근로 이력, 거주지 지자체 조례, 신청 시점, 아이의 나이와 보육시설 이용 여부에 따라 달라집니다. 계산 결과는 준비를 위한 기준선으로 활용하고, 최종 금액은 복지로·정부24·고용24에서 확인하세요."}}, {"@type": "Question", "name": "2026~2027년 기준이라고 되어 있는데, 어느 쪽 금액인가요?", "acceptedAnswer": {"@type": "Answer", "text": "국가 지원은 2026년 12월 기준 법령과 2027년 확정 예산을 함께 반영했습니다. 2026년 12월 31일까지 태어난 아이는 첫만남이용권·부모급여·아동수당을, 2027년 1월 1일 이후 태어난 아이는 아이맞이지원금·아동기본수당을 기준으로 계산합니다. 지자체 지원은 2026년 9~11월에 확인한 조례이고, 2027년 금액이 바뀌는 지역은 따로 표시합니다."}}, {"@type": "Question", "name": "회원가입이나 개인정보 입력이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 모든 계산은 사용자의 브라우저 안에서 자바스크립트로만 처리되며, 입력한 임금·주택가격·예산 등의 값이 서버로 전송되거나 저장되지 않습니다. 예산 계산기의 입력값은 편의를 위해 브라우저 저장소(localStorage)에만 남고, 초기화 버튼으로 지울 수 있습니다."}}, {"@type": "Question", "name": "지자체 출산축하금은 어떻게 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "지원금 계산기에서 시·도와 시·군·구를 고르면 그 지역의 출산축하금·산후조리비·임산부 교통비·임신지원금이 항목별 금액·조건·신청처와 함께 표시되고, 국가 지원과 합산됩니다. 전국 16개 시·도 230개 시·군·구를 담았고, 금액은 2026년 조례 기준(2026년 9~11월 확인)입니다. 조례는 자주 바뀌므로 신청 전 주민센터에서 한 번 더 확인하세요."}}, {"@type": "Question", "name": "의료비나 산후조리원 비용은 얼마나 잡아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "분만비 자기부담금은 자연분만 30만~80만 원, 제왕절개 100만~200만 원 수준이고, 산후조리원 2주 비용은 지역과 등급에 따라 200만~500만 원으로 차이가 큽니다. 예산 계산기에서 우리 지역 기준으로 직접 수정해 사용하세요."}}]}</script>
 </head>
 <body data-page="home">
 <a class="visually-hidden" href="#main">본문으로 바로가기</a>
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="brand" href="index.html" aria-label="맘케어 계산기 홈">
+    <a class="brand" href="./" aria-label="맘케어 계산기 홈">
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 6.6a5.5 5.5 0 0 0-7.8 0L12 7.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
       <span>맘케어 계산기<small>임신·출산 지원금 계산</small></span>
     </a>
     <nav class="nav-main" aria-label="주요 메뉴">
-      <a href="index.html#calculators" aria-current="page">계산기</a>
-      <a href="guides/support-2026.html">가이드</a>
-      <a href="guides/regional-support.html">지역별 지원금</a>
-      <a href="about.html">소개</a>
+      <a href="./#calculators" aria-current="page">계산기</a>
+      <a href="./guides/support-2026.html">가이드</a>
+      <a href="./guides/regional-support.html">지역별 지원금</a>
+      <a href="./about.html">소개</a>
     </nav>
   </div>
 </header>
 <div class="toolstrip">
   <div class="wrap">
-    <ul><li><a href="calculators/duedate.html">출산예정일</a></li><li><a href="calculators/benefits.html">지원금 총액</a></li><li><a href="calculators/leave.html">육아휴직급여</a></li><li><a href="calculators/tax.html">취득세 감면</a></li><li><a href="calculators/budget.html">출산준비 예산</a></li></ul>
+    <ul><li><a href="./calculators/duedate.html">출산예정일</a></li><li><a href="./calculators/benefits.html">지원금 총액</a></li><li><a href="./calculators/leave.html">육아휴직급여</a></li><li><a href="./calculators/tax.html">취득세 감면</a></li><li><a href="./calculators/budget.html">출산준비 예산</a></li></ul>
   </div>
 </div>
 <main id="main">
@@ -69,8 +71,8 @@ gtag('config', 'G-K50VH3E5XW');
     <h1>출산 준비,<br>숫자부터 확인하세요</h1>
     <p class="lead">임신 주수와 출산예정일부터 국가·지자체 지원금 총액, 육아휴직급여, 신생아 취득세 감면, 산후조리원 예산까지. 복잡한 제도를 5개의 계산기로 한 번에 정리했습니다. 우리 시·군·구 출산축하금까지 합산됩니다.</p>
     <div class="hero-actions">
-      <a class="btn" href="calculators/benefits.html">지원금 총액 계산하기</a>
-      <a class="btn secondary" href="calculators/duedate.html">출산예정일 계산하기</a>
+      <a class="btn" href="./calculators/benefits.html">지원금 총액 계산하기</a>
+      <a class="btn secondary" href="./calculators/duedate.html">출산예정일 계산하기</a>
     </div>
   </div>
 </section>
@@ -80,31 +82,31 @@ gtag('config', 'G-K50VH3E5XW');
   <p style="color:#66787f;max-width:46em">필요한 것만 골라 쓰세요. 모든 계산은 브라우저에서 바로 처리되며 회원가입이 필요 없습니다.</p>
 
   <div class="grid auto">
-    <a class="toolcard" href="calculators/duedate.html">
+    <a class="toolcard" href="./calculators/duedate.html">
       <span class="badge-num">1</span>
       <h3>출산예정일 · 임신 주수</h3>
       <p>마지막 생리 시작일이나 예정일을 넣으면 현재 주수, 임신 시기, 남은 날짜와 산전 검사 일정을 날짜로 알려 줍니다.</p>
       <span class="go">계산하기 →</span>
     </a>
-    <a class="toolcard" href="calculators/benefits.html">
+    <a class="toolcard" href="./calculators/benefits.html">
       <span class="badge-num">2</span>
       <h3>임신·출산 지원금 총액</h3>
       <p>국가 지원에 우리 시·도·시·군·구의 출산축하금·산후조리비·임산부 교통비를 더해 계산합니다. 2027년 개편 제도도 반영.</p>
       <span class="go">계산하기 →</span>
     </a>
-    <a class="toolcard" href="calculators/leave.html">
+    <a class="toolcard" href="./calculators/leave.html">
       <span class="badge-num">3</span>
       <h3>육아휴직급여</h3>
       <p>통상임금과 휴직 기간으로 월별 급여와 총액을 계산합니다. 6+6 부모함께육아휴직제와 비교도 됩니다.</p>
       <span class="go">계산하기 →</span>
     </a>
-    <a class="toolcard" href="calculators/tax.html">
+    <a class="toolcard" href="./calculators/tax.html">
       <span class="badge-num">4</span>
       <h3>신생아 취득세 감면</h3>
       <p>주택 가격을 넣으면 취득세와 최대 500만 원 감면액, 실제 납부액을 계산하고 요건을 하나씩 확인합니다.</p>
       <span class="go">계산하기 →</span>
     </a>
-    <a class="toolcard" href="calculators/budget.html">
+    <a class="toolcard" href="./calculators/budget.html">
       <span class="badge-num">5</span>
       <h3>출산준비물 · 산후조리 예산</h3>
       <p>조리원 2주, 유모차, 카시트, 아기 침대 등 항목별 금액을 조정해 총예산과 항목별 비중을 확인합니다.</p>
@@ -195,19 +197,19 @@ gtag('config', 'G-K50VH3E5XW');
       </div>
       <div>
         <h4>계산기</h4>
-        <ul><li><a href="calculators/duedate.html">출산예정일</a></li><li><a href="calculators/benefits.html">지원금 총액</a></li><li><a href="calculators/leave.html">육아휴직급여</a></li><li><a href="calculators/tax.html">취득세 감면</a></li><li><a href="calculators/budget.html">출산준비 예산</a></li></ul>
+        <ul><li><a href="./calculators/duedate.html">출산예정일</a></li><li><a href="./calculators/benefits.html">지원금 총액</a></li><li><a href="./calculators/leave.html">육아휴직급여</a></li><li><a href="./calculators/tax.html">취득세 감면</a></li><li><a href="./calculators/budget.html">출산준비 예산</a></li></ul>
       </div>
       <div>
         <h4>사이트 안내</h4>
         <ul>
-          <li><a href="about.html">사이트 소개</a></li>
-          <li><a href="guides/support-2026.html">2026~2027년 지원금 총정리</a></li>
-          <li><a href="guides/regional-support.html">지역별 출산지원금</a></li>
-          <li><a href="guides/prenatal-schedule.html">산전 검사 일정</a></li>
-          <li><a href="guides/leave-guide.html">육아휴직 신청 가이드</a></li>
-          <li><a href="contact.html">문의하기</a></li>
-          <li><a href="privacy.html">개인정보처리방침</a></li>
-          <li><a href="terms.html">이용약관·면책</a></li>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./guides/support-2026.html">2026~2027년 지원금 총정리</a></li>
+          <li><a href="./guides/regional-support.html">지역별 출산지원금</a></li>
+          <li><a href="./guides/prenatal-schedule.html">산전 검사 일정</a></li>
+          <li><a href="./guides/leave-guide.html">육아휴직 신청 가이드</a></li>
+          <li><a href="./contact.html">문의하기</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="./terms.html">이용약관·면책</a></li>
         </ul>
       </div>
     </div>
@@ -217,7 +219,7 @@ gtag('config', 'G-K50VH3E5XW');
     </div>
   </div>
 </footer>
-<script src="assets/regions.js?v=20261215b" defer></script>
-<script src="assets/app.js?v=20261215b" defer></script>
+<script src="./assets/regions.js?v=20261215c" defer></script>
+<script src="./assets/app.js?v=20261215c" defer></script>
 </body>
 </html>

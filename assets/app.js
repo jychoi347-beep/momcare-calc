@@ -65,6 +65,80 @@
     return manwon(n);
   }
 
+  /* ---------------- GA4 이벤트 ---------------- */
+  /* gtag가 없거나 차단된 환경에서도 계산은 그대로 동작해야 하므로 전부 가드한다.
+     HEAD의 인라인 스크립트가 gtag를 항상 정의하지만, gtag.js가 막히면 dataLayer에만
+     쌓이고 전송되지 않는다. ?ga_debug=1 이면 콘솔에 전송 내용을 찍는다(배포 검증용). */
+  var GA_DEBUG = /[?&]ga_debug=1/.test(location.search);
+  function track(name, params) {
+    try {
+      var p = params || {};
+      if (GA_DEBUG && window.console) window.console.log('[ga4]', name, p);
+      if (typeof gtag === 'function') gtag('event', name, p);
+    } catch (e) { /* 측정 실패는 계산에 영향 없음 */ }
+  }
+
+  /* 첫 화면의 자동 계산은 '계산 완료'로 세지 않는다(사용자가 조작한 뒤만 집계). */
+  var userActed = false;
+  ['pointerdown', 'keydown', 'input', 'change'].forEach(function (ev) {
+    document.addEventListener(ev, function () { userActed = true; },
+      { capture: true, passive: true });
+  });
+
+  var calcTimer = null, calcPending = null;
+  function trackCalc(pg, params) {
+    if (!userActed) return;
+    calcPending = { pg: pg, params: params || {} };
+    if (calcTimer) clearTimeout(calcTimer);
+    calcTimer = setTimeout(flushCalc, 1000);
+  }
+  function flushCalc() {
+    calcTimer = null;
+    var p = calcPending;
+    calcPending = null;
+    if (!p) return;
+    var params = p.params;
+    params.calculator = p.pg;
+    params.page_path = location.pathname;
+    track('calc_complete', params);
+  }
+  /* 페이지를 떠나기 직전에 남은 계산 이벤트를 마저 보낸다. */
+  window.addEventListener('pagehide', function () {
+    if (calcTimer) { clearTimeout(calcTimer); flushCalc(); }
+  });
+
+  function selectLabel(sel) {
+    if (!sel || sel.selectedIndex < 0 || !sel.value) return '';
+    var o = sel.options[sel.selectedIndex];
+    return o ? String(o.textContent || '').replace(/\s+/g, ' ').trim() : '';
+  }
+  /* 지원금 계산기의 지역 선택값(이름 그대로 — 코드가 아니라 보고서에서 읽기 쉽게) */
+  function regionParams() {
+    var p = {};
+    var s = selectLabel(document.getElementById('b-sido'));
+    var g = selectLabel(document.getElementById('b-sgg'));
+    if (s) p.region_sido = s;
+    if (g) p.region_sgg = g;
+    return p;
+  }
+
+  /* 외부 링크(복지로·정부24·GitHub 등) 클릭 — 어떤 공식 사이트로 나가는지 센다. */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    while (el && el.nodeName !== 'A') el = el.parentNode;
+    if (!el || !el.href) return;
+    var url;
+    try { url = new URL(el.href, location.href); } catch (e) { return; }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+    if (url.hostname === location.hostname) return;
+    track('outbound_click', {
+      link_url: url.href,
+      link_domain: url.hostname,
+      link_text: String(el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+      page_path: location.pathname
+    });
+  }, true);
+
   /* ---------------- 1. 출산예정일 ---------------- */
   var TIMELINE = [
     { from: 6, to: 8, name: '첫 산전검사 · 임신 확인', desc: '초음파로 태낭·심박동을 확인하고 혈액·소변 검사(혈액형, 풍진, B형간염, 매독 등)를 받습니다.' },
@@ -181,6 +255,7 @@
         '<p class="disclaimer" style="margin-top:0">검사 항목과 시기는 산모·태아 상태와 병원 방침에 따라 달라집니다. 실제 검사 일정은 담당 의료진과 상의하세요.</p>' +
         '</div>'
       );
+      trackCalc('due', { mode: modeEl.value });
     }
     calc();
   }
@@ -254,8 +329,25 @@
     }
     if (sidoSel && sggSel) {
       fillSgg();
-      sidoSel.addEventListener('change', function () { fillSgg(); calc(); });
-      sggSel.addEventListener('change', calc);
+      sidoSel.addEventListener('change', function () {
+        fillSgg();
+        var rs = regionParams();
+        track('region_select', {
+          level: 'sido',
+          region_sido: rs.region_sido || '',
+          region_sgg: rs.region_sgg || ''
+        });
+        calc();
+      });
+      sggSel.addEventListener('change', function () {
+        var rp = regionParams();
+        track('region_select', {
+          level: 'sgg',
+          region_sido: rp.region_sido || '',
+          region_sgg: rp.region_sgg || ''
+        });
+        calc();
+      });
     }
 
     /* 출생 시기(2026 / 2027)에 따라 지역 유형 선택지 교체 */
@@ -461,6 +553,11 @@
         '<p class="disclaimer" style="margin-top:0">아동수당·아동기본수당 장기 합계는 현행 법령(2030년부터 13세 미만)과 2027년 예산안 기준 예상치입니다. 제도는 매년 바뀔 수 있습니다.</p>' +
         '</div>'
       );
+      var gp = regionParams();
+      gp.era = e;
+      gp.rank = rank;
+      gp.region_type = val('region') || 'metro';
+      trackCalc('benefits', gp);
     }
 
     form.addEventListener('change', function (ev) {
@@ -555,6 +652,7 @@
         '<p class="disclaimer" style="margin-top:0">실제 지급액은 통상임금 산정 방식, 입사일, 피보험 단위기간(180일 이상) 등에 따라 달라집니다. 정확한 금액은 고용24 또는 관할 고용센터에서 확인하세요.</p>' +
         '</div>'
       );
+      trackCalc('leave', { scheme: scheme, months: months });
     }
 
     ['l-wage', 'l-months'].forEach(function (id) {
@@ -637,6 +735,7 @@
         '<p class="disclaimer" style="margin-top:0">지방세특례제한법 제36조의5(2025.12.31 개정, 2026.1.1 시행)와 지방세법 제11조 세율을 적용한 참고 계산입니다. 감면 기한은 2028년 12월 31일 출산까지이며, 생애최초 감면 등 다른 감면과 중복 적용 여부는 관할 시·군·구 세무부서에서 확인해야 합니다.</p>' +
         '</div>'
       );
+      trackCalc('tax', { onehouse: oneHouse });
     }
 
     ['t-price', 't-date', 't-birth'].forEach(function (id) {
@@ -749,6 +848,7 @@
         });
         localStorage.setItem(BUDGET_KEY, JSON.stringify(st));
       } catch (e) { /* 저장 불가 환경 무시 */ }
+      trackCalc('budget', { target: target > 0 ? 1 : 0 });
     }
 
     list.addEventListener('input', calc);
