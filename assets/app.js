@@ -85,7 +85,7 @@
       { capture: true, passive: true });
   });
 
-  var calcTimer = null, calcPending = null;
+  var calcTimer = null, calcPending = null, lastCalcKey = '', lastCalcAt = 0;
   function trackCalc(pg, params) {
     if (!userActed) return;
     calcPending = { pg: pg, params: params || {} };
@@ -100,6 +100,13 @@
     var params = p.params;
     params.calculator = p.pg;
     params.page_path = location.pathname;
+    /* 같은 값으로 잠시 뒤 다시 계산한 경우(입력 후 계산 버튼 누르기 등)는
+       한 번의 계산으로 본다 — 계산 완료율이 부풀려지지 않게. */
+    var key = p.pg + '|' + JSON.stringify(params);
+    var now = Date.now();
+    if (key === lastCalcKey && now - lastCalcAt < 10000) return;
+    lastCalcKey = key;
+    lastCalcAt = now;
     track('calc_complete', params);
   }
   /* 페이지를 떠나기 직전에 남은 계산 이벤트를 마저 보낸다. */
