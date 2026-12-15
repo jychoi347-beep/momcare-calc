@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=20261215d">
+<link rel="stylesheet" href="../assets/style.css?v=20261215e">
 <!-- Google AdSense (게시자 ID: pub-3808568351700160) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3808568351700160" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 (측정 ID: G-K50VH3E5XW) -->
@@ -149,6 +149,86 @@ gtag('config', 'G-K50VH3E5XW');
   </div>
 </div>
 
+<div class="narrow" style="padding-top:8px">
+  <h2>계산 산식과 역산 방법</h2>
+  <p>이 계산기는 마지막 생리 시작일과 병원에서 받은 출산예정일 두 가지 입력을 받아 모두 같은 기준(마지막 생리 시작일 = 임신 0주 0일)으로 환산합니다. 배란일을 정확히 아는 경우에는 배란일에 266일을 더해 예정일을 먼저 구한 뒤 그 날짜를 넣으면 됩니다. 어떤 값을 넣어도 주수와 검사 일정은 같은 방식으로 계산됩니다.</p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>계산 항목</th><th>산식</th><th>예</th></tr></thead>
+      <tbody>
+        <tr><td>출산예정일(생리 시작일 기준)</td><td>마지막 생리 시작일 + 280일</td><td>2026-05-01 → 2027-02-05</td></tr>
+        <tr><td>출산예정일(배란일 기준)</td><td>배란일 + 266일</td><td>2026-06-01 → 2027-02-22</td></tr>
+        <tr><td>마지막 생리 시작일 역산</td><td>출산예정일 − 280일</td><td>2027-02-05 → 2026-05-01</td></tr>
+        <tr><td>현재 임신 주수</td><td>(오늘 − 마지막 생리 시작일) ÷ 7, 소수점 버림</td><td>2026-12-15 → 32주 4일</td></tr>
+        <tr><td>남은 일수</td><td>출산예정일 − 오늘</td><td>52일</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <p>280일은 40주, 266일은 38주입니다. 배란일 기준으로 넣으면 생리 주기가 28일이 아닌 경우(예: 35일 주기)에도 예정일이 어긋나지 않습니다. 배란일을 모르면 병원에서 조정한 예정일을 그대로 넣는 것이 가장 정확합니다.</p>
+  </div>
+
+  <h2>예시: 마지막 생리 시작일이 2026년 5월 1일이라면</h2>
+  <p>마지막 생리 시작일이 2026년 5월 1일이면 출산예정일은 2027년 2월 5일입니다. 오늘(2026년 12월 15일) 기준으로 32주 4일째이고, 예정일까지 52일이 남았습니다. 같은 예정일을 기준으로 한 주요 검사와 일정의 날짜는 다음과 같습니다.</p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>검사·일정</th><th>주수</th><th>날짜</th></tr></thead>
+      <tbody>
+        <tr><td>첫 산전검사</td><td>6~8주</td><td>2026-06-12 ~ 2026-06-26</td></tr>
+        <tr><td>1차 기형아 선별검사(목덜미투명대)</td><td>11주 0일~13주 6일</td><td>2026-07-17 ~ 2026-08-06</td></tr>
+        <tr><td>2차 기형아 선별검사(쿼드 검사)</td><td>15~20주</td><td>2026-08-14 ~ 2026-09-18</td></tr>
+        <tr><td>중기 정밀초음파</td><td>20~24주</td><td>2026-09-18 ~ 2026-10-16</td></tr>
+        <tr><td>임신성 당뇨·빈혈 검사</td><td>24~28주</td><td>2026-10-16 ~ 2026-11-13</td></tr>
+        <tr><td>백일해(Tdap) 예방접종</td><td>27~36주</td><td>2026-11-06 ~ 2027-01-08</td></tr>
+        <tr><td>B군 연쇄상구균(GBS) 검사</td><td>35~37주</td><td>2027-01-01 ~ 2027-01-15</td></tr>
+        <tr><td>출산전후휴가 늦어도 시작해야 하는 날</td><td>출산 후 45일 확보</td><td>2026-12-22</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <p>위 날짜는 같은 예정일을 쓰는 임신부에게 공통으로 적용되는 계산 결과입니다. 병원 예약 일정과 진찰 주기는 담당 의료진의 판단에 따릅니다.</p>
+  </div>
+  <p>산전 검사 전체 일정은 <a href="../guides/prenatal-schedule.html">산전 검사 일정표</a>에서 확인할 수 있습니다.</p>
+
+  <h2>출산전후휴가 90일을 예정일에서 거꾸로 계산하기</h2>
+  <p>근로기준법 제74조에 따라 출산전후휴가는 90일(다태아 120일)이고, 출산 후 45일(다태아 60일) 이상이 반드시 확보되어야 합니다. 그래서 휴가 시작일은 &ldquo;예정일 − 45일&rdquo;보다 늦을 수 없습니다. 위 예시(예정일 2027-02-05)라면 2026-12-22까지는 휴가를 시작해야 합니다.</p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>구분</th><th>총 휴가</th><th>출산 후 최소 보장</th><th>늦어도 시작할 날(예정일 2027-02-05 기준)</th></tr></thead>
+      <tbody>
+        <tr><td>단태아</td><td>90일</td><td>45일</td><td>2026-12-22</td></tr>
+        <tr><td>다태아</td><td>120일</td><td>60일</td><td>2026-12-07</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note warn">
+    <p>실제 출산일이 예정일보다 늦어지면 휴가 기간이 자동으로 연장됩니다(출산 후 45일 보장). 회사에는 휴가 개시 30일 전까지 신청서를 내는 것이 일반적이므로, 예정일이 확정되면 인사팀과 날짜를 먼저 맞춰 두는 편이 안전합니다.</p>
+  </div>
+
+  <h2>계산이 실제와 어긋날 때</h2>
+  <ol class="steps">
+    <li><strong>생리 주기가 28일이 아니면</strong> — 배란일 기준으로 다시 넣습니다. 마지막 생리 기준 280일은 28일 주기를 전제로 한 값입니다.</li>
+    <li><strong>임신 14주 이전 초음파에서 태아 크기(머리엉덩이 길이)로 예정일이 조정되면</strong> — 병원이 알려 준 예정일을 그대로 입력합니다. 계산기가 그 날짜를 기준으로 주수·검사 일정을 다시 계산합니다.</li>
+    <li><strong>쌍둥이·다태아라면</strong> — 분만 예정이 단태아보다 이르고 휴가일수도 다르므로 병원이 정한 예정일과 휴가 일수를 함께 확인합니다.</li>
+    <li><strong>예정일이 지났을 때</strong> — 41주를 넘기면 의료진이 유도분만 시점을 정합니다. 계산기의 D-day가 음수로 표시되는 것은 정상입니다.</li>
+  </ol>
+
+  <h2>계산 기준과 출처</h2>
+  <p class="updated">최종 확인 2026년 12월 15일</p>
+  <ul>
+    <li>마지막 생리 시작일 기준 280일(네겔레 법칙), 배란일 기준 266일 — 임신·육아종합포털 아이사랑, 질병관리청 국가건강정보포털</li>
+    <li>임신 초기 초음파를 통한 예정일 재산정 — 대한산부인과학회 임신 주수 산정 지침</li>
+    <li>출산전후휴가 90일·다태아 120일, 출산 후 45일(다태아 60일) 보장 — 근로기준법 제74조</li>
+    <li>산전 검사 시기 — 아이사랑, 질병관리청</li>
+  </ul>
+  <div class="pill-links">
+    <a href="https://www.childcare.go.kr" target="_blank" rel="noopener nofollow">아이사랑(childcare.go.kr)</a>
+    <a href="https://health.kdca.go.kr" target="_blank" rel="noopener nofollow">질병관리청 국가건강정보포털(health.kdca.go.kr)</a>
+    <a href="https://www.law.go.kr" target="_blank" rel="noopener nofollow">국가법령정보센터(law.go.kr)</a>
+  </div>
+  <p class="disclaimer">이 페이지의 의료 정보는 일반적인 권고이며 진단이나 치료를 대신하지 않습니다. 실제 검사 시기와 출산 계획은 담당 의료진과 상의해 결정하시기 바랍니다.</p>
+</div>
+
 <section class="faq-section">
 <h2>자주 묻는 질문</h2>
 <details class="faq"><summary>출산예정일은 어떻게 계산하나요?</summary><div><p>마지막 생리 시작일(LMP)에 280일(40주)을 더하는 네겔레 법칙으로 계산합니다. 배란일을 정확히 아는 경우에는 배란일(수정 추정일)에 266일을 더하면 더 정확합니다. 이 계산기는 마지막 생리 시작일과 예정일 역산 두 가지 방식을 지원합니다.</p></div></details>
@@ -175,9 +255,12 @@ gtag('config', 'G-K50VH3E5XW');
         <ul>
           <li><a href="../about.html">사이트 소개</a></li>
           <li><a href="../guides/support-2026.html">2026~2027년 지원금 총정리</a></li>
+          <li><a href="../guides/support-2027.html">2027년 아이맞이 개편</a></li>
+          <li><a href="../guides/apply-guide.html">신청 서류·절차</a></li>
           <li><a href="../guides/regional-support.html">지역별 출산지원금</a></li>
           <li><a href="../guides/prenatal-schedule.html">산전 검사 일정</a></li>
           <li><a href="../guides/leave-guide.html">육아휴직 신청 가이드</a></li>
+          <li><a href="../guides/leave-66.html">6+6 부모함께육아휴직</a></li>
           <li><a href="../contact.html">문의하기</a></li>
           <li><a href="../privacy.html">개인정보처리방침</a></li>
           <li><a href="../terms.html">이용약관·면책</a></li>
@@ -190,7 +273,7 @@ gtag('config', 'G-K50VH3E5XW');
     </div>
   </div>
 </footer>
-<script src="../assets/regions.js?v=20261215d" defer></script>
-<script src="../assets/app.js?v=20261215d" defer></script>
+<script src="../assets/regions.js?v=20261215e" defer></script>
+<script src="../assets/app.js?v=20261215e" defer></script>
 </body>
 </html>

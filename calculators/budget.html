@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=20261215d">
+<link rel="stylesheet" href="../assets/style.css?v=20261215e">
 <!-- Google AdSense (게시자 ID: pub-3808568351700160) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3808568351700160" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 (측정 ID: G-K50VH3E5XW) -->
@@ -160,6 +160,81 @@ gtag('config', 'G-K50VH3E5XW');
   </div>
 </div>
 
+<div class="narrow" style="padding-top:8px">
+  <h2>계산 산식</h2>
+  <p>체크된 항목의 금액을 모두 더해 총예산을 만들고, 항목별 비중과 목표 대비 차액을 함께 보여 줍니다.</p>
+  <ol class="steps">
+    <li><strong>항목 합계</strong> — 체크된 항목 금액의 합입니다(체크를 풀면 합계에서 빠집니다).</li>
+    <li><strong>그룹 합계</strong> — 산후조리·출산·의료·외출·이동·수면·수유·이유식·위생·건강·의류·기타 묶음별 합입니다.</li>
+    <li><strong>항목 비중</strong> — 항목 금액 ÷ 총예산 × 100</li>
+    <li><strong>목표 대비</strong> — 목표 예산 − 총예산(양수면 여유, 음수면 초과)</li>
+  </ol>
+  <div class="note">
+    <p>금액 단위는 만 원입니다. 입력값은 이 브라우저(localStorage)에만 저장되고 서버로 전송되지 않습니다.</p>
+  </div>
+
+  <h2>기본값 755만 원은 이렇게 구성됩니다</h2>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>묶음</th><th>항목 예시</th><th class="num">기본값 합계</th><th class="num">비중</th></tr></thead>
+      <tbody>
+        <tr><td>산후조리</td><td>산후조리원 2주 300만 + 도우미 40만</td><td class="num">340만 원</td><td class="num">45.0%</td></tr>
+        <tr><td>출산·의료</td><td>분만비 자기부담 50만 + 검사·영양제 30만</td><td class="num">80만 원</td><td class="num">10.6%</td></tr>
+        <tr><td>외출·이동</td><td>유모차 80만 + 카시트 45만 + 아기띠 15만</td><td class="num">140만 원</td><td class="num">18.5%</td></tr>
+        <tr><td>수면</td><td>아기 침대·범퍼침대 40만</td><td class="num">40만 원</td><td class="num">5.3%</td></tr>
+        <tr><td>수유·이유식</td><td>소독기 15만 + 분유포트 5만 + 유축기 20만 + 젖병 8만 + 이유식 15만</td><td class="num">63만 원</td><td class="num">8.3%</td></tr>
+        <tr><td>위생·건강</td><td>기저귀·물티슈 3개월 35만 + 욕조 5만 + 체온계 5만</td><td class="num">45만 원</td><td class="num">6.0%</td></tr>
+        <tr><td>의류·기타</td><td>배냇저고리 12만 + 아기옷 25만 + 기타 10만</td><td class="num">47만 원</td><td class="num">6.2%</td></tr>
+        <tr><td><strong>합계</strong></td><td>19개 항목</td><td class="num"><strong>755만 원</strong></td><td class="num"><strong>100%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <p>기본 목표 예산은 800만 원이므로 기본값 그대로면 45만 원이 남습니다. 산후조리원과 외출·이동을 합치면 전체의 63.6%입니다.</p>
+  </div>
+
+  <h2>세 가지 시나리오로 비교해 보기</h2>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>구분</th><th>구성(만 원)</th><th class="num">총액</th><th class="num">목표 800만 원 대비</th></tr></thead>
+      <tbody>
+        <tr><td>절약형</td><td>산후조리 200(공공·2주) + 분만·검사 40 + 이동 85(중고 유모차·카시트) + 수면 15 + 수유·위생 55 + 의류·기타 45</td><td class="num">440만 원</td><td class="num">360만 원 여유</td></tr>
+        <tr><td>표준형</td><td>계산기 기본값 그대로</td><td class="num">755만 원</td><td class="num">45만 원 여유</td></tr>
+        <tr><td>여유형</td><td>조리원 1인실 500 + 도우미 100 + 분만 150 + 이동 250 + 수면 80 + 수유 100 + 위생 60 + 의류·기타 60</td><td class="num">1,300만 원</td><td class="num">500만 원 초과</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note warn">
+    <p>목표를 넘겼다면 산후조리원 기간(2주→1주)과 유모차·아기 침대(중고·대여)부터 조정합니다. 이 두 항목만 바꿔도 200만 원 이상 차이가 납니다.</p>
+  </div>
+
+  <h2>산후조리원 비용, 공식 자료로 확인하기</h2>
+  <p>산후조리원은 시설별 이용요금이 크게 달라 계산기에 넣는 금액은 직접 확인한 값이 가장 정확합니다. 보건복지부와 아이사랑은 전국 산후조리원 현황(시설명·주소·전화번호·이용가격)을 공개하고 있습니다.</p>
+  <ul>
+    <li><strong>임신·육아종합포털 아이사랑</strong> — &lsquo;산후조리원 현황&rsquo;에서 전국 시설의 주소·전화번호·이용가격을 내려받을 수 있습니다(보건복지부 자료, 2025년 12월 기준 게시).</li>
+    <li><strong>보건복지부 누리집</strong> — 전국 산후조리원 현황 게시판입니다.</li>
+    <li><strong>지자체 보건소</strong> — 산모·신생아 건강관리(산후도우미) 지원 여부와 본인부담금은 보건소에서 확인합니다.</li>
+  </ul>
+  <div class="note">
+    <p>같은 지역에서도 1인실 여부, 모자동실 운영, 마사지 포함 여부에 따라 2주 요금이 두 배 이상 차이 납니다. 상담할 때 퇴소일·추가 비용·취소 규정을 함께 확인합니다.</p>
+  </div>
+
+  <h2>계산 기준과 출처</h2>
+  <p class="updated">최종 확인 2026년 12월 15일</p>
+  <ul>
+    <li>보건복지부 전국 산후조리원 현황(2025년 12월 기준)</li>
+    <li>아이사랑 산후조리원 현황</li>
+    <li>2026년 온라인 판매가 조사(2026년 11~12월)</li>
+    <li>첫만남이용권 사용처 안내(복지로)</li>
+  </ul>
+  <div class="pill-links">
+    <a href="https://www.childcare.go.kr" target="_blank" rel="noopener nofollow">아이사랑(childcare.go.kr)</a>
+    <a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener nofollow">복지로(bokjiro.go.kr)</a>
+    <a href="https://www.mohw.go.kr" target="_blank" rel="noopener nofollow">보건복지부(mohw.go.kr)</a>
+  </div>
+  <p class="disclaimer">이 페이지의 금액은 조사 시점의 일반적인 범위이며 지역·시설·구매처에 따라 실제 결제 금액과 다를 수 있습니다. 계약이나 구매 전에 직접 확인하시기 바랍니다.</p>
+</div>
+
 <section class="faq-section">
 <h2>자주 묻는 질문</h2>
 <details class="faq"><summary>산후조리원 비용은 얼마 정도인가요?</summary><div><p>2026년 기준 2주 이용에 지역과 등급에 따라 200만~500만 원 정도입니다. 서울·수도권 인기 지역은 400만~600만 원까지도 나옵니다. 출산 3~4개월 전에 예약해야 원하는 기간을 잡기 쉽고, 퇴소일과 입소일을 함께 확정하는 것이 좋습니다.</p></div></details>
@@ -185,9 +260,12 @@ gtag('config', 'G-K50VH3E5XW');
         <ul>
           <li><a href="../about.html">사이트 소개</a></li>
           <li><a href="../guides/support-2026.html">2026~2027년 지원금 총정리</a></li>
+          <li><a href="../guides/support-2027.html">2027년 아이맞이 개편</a></li>
+          <li><a href="../guides/apply-guide.html">신청 서류·절차</a></li>
           <li><a href="../guides/regional-support.html">지역별 출산지원금</a></li>
           <li><a href="../guides/prenatal-schedule.html">산전 검사 일정</a></li>
           <li><a href="../guides/leave-guide.html">육아휴직 신청 가이드</a></li>
+          <li><a href="../guides/leave-66.html">6+6 부모함께육아휴직</a></li>
           <li><a href="../contact.html">문의하기</a></li>
           <li><a href="../privacy.html">개인정보처리방침</a></li>
           <li><a href="../terms.html">이용약관·면책</a></li>
@@ -200,7 +278,7 @@ gtag('config', 'G-K50VH3E5XW');
     </div>
   </div>
 </footer>
-<script src="../assets/regions.js?v=20261215d" defer></script>
-<script src="../assets/app.js?v=20261215d" defer></script>
+<script src="../assets/regions.js?v=20261215e" defer></script>
+<script src="../assets/app.js?v=20261215e" defer></script>
 </body>
 </html>

@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=20261215d">
+<link rel="stylesheet" href="../assets/style.css?v=20261215e">
 <!-- Google AdSense (게시자 ID: pub-3808568351700160) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3808568351700160" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 (측정 ID: G-K50VH3E5XW) -->
@@ -168,6 +168,71 @@ gtag('config', 'G-K50VH3E5XW');
   </div>
 </div>
 
+<div class="narrow" style="padding-top:8px">
+  <h2>계산 산식</h2>
+  <p>취득세 본세는 취득가액에 세율을 곱해 원 단위 미만을 버리고, 여기에 지방교육세와 농어촌특별세를 더한 뒤 감면액을 뺍니다. 계산기는 아래 순서로 계산합니다.</p>
+  <ol class="steps">
+    <li><strong>세율</strong> — 6억 원 이하 1%, 6억 원 초과 9억 원 이하 (가액 ÷ 1억 × 2/3 − 3)%, 9억 원 초과 3%</li>
+    <li><strong>취득세 본세</strong> — 가액 × 세율(원 미만 버림)</li>
+    <li><strong>지방교육세</strong> — 본세 × 10%</li>
+    <li><strong>농어촌특별세</strong> — 세율이 2% 이상일 때 가액 × 0.2%</li>
+    <li><strong>감면</strong> — 요건을 모두 갖추면 min(본세, 500만 원)</li>
+    <li><strong>실제 납부액</strong> — 본세 − 감면 + 지방교육세 + 농어촌특별세</li>
+  </ol>
+  <div class="note">
+    <p>감면은 취득세 본세에만 적용됩니다. 지방교육세와 농어촌특별세는 감면 대상이 아닙니다.</p>
+  </div>
+
+  <h2>가액별 계산 예시(1가구 1주택, 요건 충족)</h2>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>취득가액</th><th class="num">세율</th><th class="num">감면 전 본세</th><th class="num">감면액</th><th class="num">지방교육세</th><th class="num">농어촌특별세</th><th class="num">실제 납부액</th></tr></thead>
+      <tbody>
+        <tr><td>5억 원</td><td class="num">1%</td><td class="num">500만</td><td class="num">500만</td><td class="num">50만</td><td class="num">—</td><td class="num">50만 원</td></tr>
+        <tr><td>6억 원</td><td class="num">1%</td><td class="num">600만</td><td class="num">500만</td><td class="num">60만</td><td class="num">—</td><td class="num">160만 원</td></tr>
+        <tr><td>7억 원</td><td class="num">1.67%</td><td class="num">약 1,167만</td><td class="num">500만</td><td class="num">약 117만</td><td class="num">—</td><td class="num">약 783만 원</td></tr>
+        <tr><td>9억 원</td><td class="num">3%</td><td class="num">2,700만</td><td class="num">500만</td><td class="num">270만</td><td class="num">180만</td><td class="num">2,650만 원</td></tr>
+        <tr><td>12억 원</td><td class="num">3%</td><td class="num">3,600만</td><td class="num">500만</td><td class="num">360만</td><td class="num">240만</td><td class="num">3,700만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note warn">
+    <p>같은 6억 원 주택이라도 출산 요건을 못 갖추면 660만 원(본세 600만 + 교육세 60만)을 내고, 요건을 갖추면 160만 원을 냅니다. 감면 효과는 정확히 500만 원입니다. 12억 원을 넘는 주택은 이 감면 대상이 아닙니다.</p>
+  </div>
+
+  <h2>요건을 하나라도 못 갖추면</h2>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>요건</th><th>확인 방법</th><th>못 갖췄을 때</th></tr></thead>
+      <tbody>
+        <tr><td>취득가액 12억 원 이하</td><td>매매계약서·취득 당시 기준시가</td><td>감면 대상 아님</td></tr>
+        <tr><td>1가구 1주택</td><td>취득일 현재 세대 구성, 3개월 내 충족 포함</td><td>감면 대상 아님</td></tr>
+        <tr><td>2024.1.1~2028.12.31 출산</td><td>가족관계등록부 출생일</td><td>감면 대상 아님</td></tr>
+        <tr><td>출산일 전 1년 ~ 출산일 후 5년 내 취득</td><td>잔금일·등기 접수일</td><td>감면 대상 아님</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <p>요건을 갖췄는데도 신고할 때 감면을 빠뜨렸다면 취득세 신고기한(취득일부터 60일) 이후라도 경정청구로 돌려받을 수 있습니다. 지방세기본법상 경정청구 기간은 5년입니다.</p>
+  </div>
+
+  <h2>계산 기준과 출처</h2>
+  <p class="updated">최종 확인 2026년 12월 15일</p>
+  <ul>
+    <li>지방세법 제11조(1가구 1주택 세율)</li>
+    <li>지방세특례제한법 제36조의5(출산가구 감면, 2025.12.31 개정·2026.1.1 시행)</li>
+    <li>지방세법 제151조(지방교육세)</li>
+    <li>지방세법 제146조(농어촌특별세)</li>
+    <li>지방세기본법 제50조(경정청구)</li>
+  </ul>
+  <div class="pill-links">
+    <a href="https://www.wetax.go.kr" target="_blank" rel="noopener nofollow">위택스(wetax.go.kr)</a>
+    <a href="https://www.law.go.kr" target="_blank" rel="noopener nofollow">국가법령정보센터(law.go.kr)</a>
+    <a href="https://www.gov.kr" target="_blank" rel="noopener nofollow">정부24(gov.kr)</a>
+  </div>
+  <p class="disclaimer">이 페이지의 계산은 참고용입니다. 최종 감면 여부는 관할 시·군·구 세무부서의 심사로 결정되므로, 신고 전에 반드시 확인하시기 바랍니다.</p>
+</div>
+
 <section class="faq-section">
 <h2>자주 묻는 질문</h2>
 <details class="faq"><summary>신생아 취득세 감면은 얼마까지 되나요?</summary><div><p>산출된 취득세가 500만 원 이하면 취득세를 전액 면제하고, 500만 원을 넘으면 500만 원을 깎아 줍니다. 즉 감면의 최대 금액은 500만 원입니다. 지방교육세와 농어촌특별세는 감면 대상이 아니라 그대로 냅니다.</p></div></details>
@@ -194,9 +259,12 @@ gtag('config', 'G-K50VH3E5XW');
         <ul>
           <li><a href="../about.html">사이트 소개</a></li>
           <li><a href="../guides/support-2026.html">2026~2027년 지원금 총정리</a></li>
+          <li><a href="../guides/support-2027.html">2027년 아이맞이 개편</a></li>
+          <li><a href="../guides/apply-guide.html">신청 서류·절차</a></li>
           <li><a href="../guides/regional-support.html">지역별 출산지원금</a></li>
           <li><a href="../guides/prenatal-schedule.html">산전 검사 일정</a></li>
           <li><a href="../guides/leave-guide.html">육아휴직 신청 가이드</a></li>
+          <li><a href="../guides/leave-66.html">6+6 부모함께육아휴직</a></li>
           <li><a href="../contact.html">문의하기</a></li>
           <li><a href="../privacy.html">개인정보처리방침</a></li>
           <li><a href="../terms.html">이용약관·면책</a></li>
@@ -209,7 +277,7 @@ gtag('config', 'G-K50VH3E5XW');
     </div>
   </div>
 </footer>
-<script src="../assets/regions.js?v=20261215d" defer></script>
-<script src="../assets/app.js?v=20261215d" defer></script>
+<script src="../assets/regions.js?v=20261215e" defer></script>
+<script src="../assets/app.js?v=20261215e" defer></script>
 </body>
 </html>
