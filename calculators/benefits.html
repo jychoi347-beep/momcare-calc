@@ -5,17 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="8I-fCgAabZ3AlREkvFikRmZHw_U6ezqpD1Qe8cCNIMc">
 <meta name="google-site-verification" content="DureNMlPKuesn6wONg-Q9NRSVb1xpe4jxnWlHtgXnxg">
-<title>임신·출산 정부지원금·지자체 지원금 통합 계산기 (2026~2027년 기준) | 맘케어 계산기</title>
-<meta name="description" content="첫만남이용권·부모급여·아동수당(2027년부터 아이맞이지원금·아동기본수당)에 시·도·시·군·구 출산축하금·산후조리비·임산부 교통비까지 더해 한 번에 계산합니다.">
+<title>출산지원금 계산기 (국가+지자체) | 맘케어</title>
+<meta name="description" content="첫만남이용권·부모급여·아동수당(2027년 아이맞이지원금·아동기본수당)에 지자체 출산축하금·산후조리비까지 더해 2년 수령액을 계산합니다.">
 <link rel="canonical" href="https://momcarecalc.com/calculators/benefits.html">
 <meta name="theme-color" content="#0f8f7c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="맘케어 계산기">
-<meta property="og:title" content="임신·출산 정부지원금·지자체 지원금 통합 계산기 (2026~2027년 기준) | 맘케어 계산기">
-<meta property="og:description" content="첫만남이용권·부모급여·아동수당(2027년부터 아이맞이지원금·아동기본수당)에 시·도·시·군·구 출산축하금·산후조리비·임산부 교통비까지 더해 한 번에 계산합니다.">
+<meta property="og:title" content="출산지원금 계산기 (국가+지자체) | 맘케어">
+<meta property="og:description" content="첫만남이용권·부모급여·아동수당(2027년 아이맞이지원금·아동기본수당)에 지자체 출산축하금·산후조리비까지 더해 2년 수령액을 계산합니다.">
 <meta property="og:url" content="https://momcarecalc.com/calculators/benefits.html">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://momcarecalc.com/assets/og-momcare.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="맘케어 계산기 — 출산예정일·지원금·육아휴직·취득세 무료 계산">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://momcarecalc.com/assets/og-momcare.png">
+<meta name="twitter:image:alt" content="맘케어 계산기 — 출산예정일·지원금·육아휴직·취득세 무료 계산">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f8f7c'/%3E%3Cpath d='M32 48C18 39 13 32 13 25.5 13 20 17.3 16 22.4 16c3.6 0 7 2 9.6 5.3C34.6 18 38 16 41.6 16 46.7 16 51 20 51 25.5 51 32 46 39 32 48z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f8f7c'/%3E%3Cpath d='M32 48C18 39 13 32 13 25.5 13 20 17.3 16 22.4 16c3.6 0 7 2 9.6 5.3C34.6 18 38 16 41.6 16 46.7 16 51 20 51 25.5 51 32 46 39 32 48z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css?v=20261215b">
@@ -58,17 +65,17 @@ gtag('config', 'G-K50VH3E5XW');
     <a href="../index.html">홈</a> <span aria-hidden="true">›</span> 임신·출산 지원금 통합 계산기
   </nav>
   <h1>임신·출산 정부지원금 통합 계산기</h1>
-  <p class="lead" style="color:#3d545f">국가 공통 지원에 <strong>우리 시·도·시·군·구 지원</strong>까지 더해 계산합니다. 2026년 출생아와 2027년 출생아는 적용 제도가 다르므로, 출생 시기를 먼저 골라 주세요.</p>
+  <p class="lead" style="color:#3d545f">국가 공통 지원에 <strong>우리 시·도·시·군·구 지원</strong>까지 더해 계산합니다. 지금 임신 중이라면 대부분 2027년 출생이므로 <strong>‘2027년 1월 1일 이후’를 기본값</strong>으로 계산했습니다. 2026년 12월 31일까지 태어난다면 출생 시기를 ‘2026년 12월 31일까지’로 바꿔 주세요.</p>
 
   <div class="calc-layout" style="margin-top:28px">
     <form class="calc-panel" id="benefit-form" novalidate>
       <div class="field">
         <span class="label">출생 시기</span>
         <div class="seg">
-          <input type="radio" name="era" id="e26" value="2026" checked><label for="e26">2026년 12월 31일까지</label>
-          <input type="radio" name="era" id="e27" value="2027"><label for="e27">2027년 1월 1일 이후</label>
+          <input type="radio" name="era" id="e27" value="2027" checked><label for="e27">2027년 1월 1일 이후</label>
+          <input type="radio" name="era" id="e26" value="2026"><label for="e26">2026년 12월 31일까지</label>
         </div>
-        <span class="hint" id="era-hint">2026년 출생아는 첫만남이용권·부모급여·아동수당이 그대로 적용됩니다.</span>
+        <span class="hint" id="era-hint">2027년 1월 1일 이후 출생아부터 아이맞이지원금(첫째 1,000만 원)과 아동기본수당(월 20만 원)으로 바뀝니다. 2027년 예산 확정·법 개정 후 7월 시행 예정입니다.</span>
       </div>
 
       <div class="field">
@@ -78,7 +85,7 @@ gtag('config', 'G-K50VH3E5XW');
           <input type="radio" name="rank" id="r2" value="2"><label for="r2">둘째</label>
           <input type="radio" name="rank" id="r3" value="3"><label for="r3">셋째 이상</label>
         </div>
-        <span class="hint" id="rank-hint">첫만남이용권은 첫째 200만 원, 둘째부터 300만 원입니다.</span>
+        <span class="hint" id="rank-hint">아이맞이지원금은 첫째 1,000만, 둘째 1,200만, 셋째 이상 1,500만 원입니다.</span>
       </div>
 
       <div class="field">
@@ -94,12 +101,12 @@ gtag('config', 'G-K50VH3E5XW');
       <div class="field">
         <span class="label">거주 지역 유형</span>
         <div class="seg" id="regiontype-seg">
-          <input type="radio" name="region" id="g1" value="metro" checked><label for="g1">수도권</label>
-          <input type="radio" name="region" id="g2" value="nonmetro"><label for="g2">수도권 외</label>
-          <input type="radio" name="region" id="g3" value="decline"><label for="g3">인구감소지역</label>
-          <input type="radio" name="region" id="g4" value="special"><label for="g4">인구감소 특별지역</label>
+          <input type="radio" name="region" id="g1" value="metro" checked><label for="g1">기본지역</label>
+          <input type="radio" name="region" id="g2" value="nonmetro" disabled><label for="g2" style="display:none">수도권 외</label>
+          <input type="radio" name="region" id="g3" value="decline" disabled><label for="g3" style="display:none">인구감소지역</label>
+          <input type="radio" name="region" id="g4" value="special"><label for="g4">우대지역</label>
         </div>
-        <span class="hint" id="regiontype-hint">아동수당 월액이 수도권 10만 원, 수도권 외 10만 5,000원, 인구감소지역 11만 원, 특별지역 12만 원으로 달라집니다. 인천 강화·옹진, 경기 가평·연천은 수도권이지만 인구감소지역 기준입니다.</span>
+        <span class="hint" id="regiontype-hint">아동기본수당은 기본지역 월 20만 원, 우대지역 월 30만 원이고 아이맞이지원금은 우대지역에 500만 원이 더해집니다. 우대지역 최종 명단은 아직 고시 전이며, 지방우대지수 3·4권역(인구감소지역 92곳 포함)이 기준이 될 예정입니다. 서울·경기 대부분은 기본지역이고, 지역 목록은 아래 안내에서 확인하세요.</span>
       </div>
 
       <div class="field">
@@ -128,7 +135,7 @@ gtag('config', 'G-K50VH3E5XW');
       </div>
       <div class="field">
         <label class="check" for="b-gift">
-          <input type="checkbox" id="b-gift">
+          <input type="checkbox" id="b-gift" disabled>
           <span>아동수당을 지역사랑상품권으로 수령 (+월 1만 원, 인구감소지역만)</span>
         </label>
       </div>

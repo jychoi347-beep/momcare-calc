@@ -214,7 +214,7 @@
       var n = form.querySelector('input[name="' + name + '"]:checked');
       return n ? n.value : null;
     }
-    function era() { return val('era') || '2026'; }
+    function era() { return val('era') || '2027'; }  /* 기본값 2027(2026-12-15): 지금 임신 중인 대부분이 2027년 출생 */
 
     /* 시·도 / 시·군·구 선택 */
     if (sidoSel) {
@@ -357,10 +357,9 @@
       var s = currentSido();
       var items = [];
       if (district) {
+        // 2027년(기본값)에는 표와 합계를 같은 기준(2026년 조례)으로 보여 준다.
+        // 표만 2026년 종료 항목을 걸러 내면 표의 합과 총액이 어긋난다.
         items = district.items.slice();
-        if (era() === '2027') {
-          items = items.filter(function (it) { return !/~\s*2026\.12\.31/.test(it.cond || ''); });
-        }
       } else if (s) {
         items = s.metro.map(function (m) {
           return { n: m.n, who: s.short, amt: m.amt, a: m.a, s: m.a, cond: m.cond, apply: m.apply, inc: m.inc !== false };
