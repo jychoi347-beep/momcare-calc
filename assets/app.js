@@ -1,6 +1,6 @@
 /* MomCare Calc — 맘케어 계산기
    공용 스크립트: 페이지별 계산기 로직
-   기준: 2026년 12월 15일, 대한민국 정부 정책 안내 + 2027년 확정 예산 */
+   기준: 2026년 12월 17일, 대한민국 정부 정책 안내 + 2027년 확정 예산 */
 (function () {
   'use strict';
 
@@ -296,7 +296,7 @@
       var n = form.querySelector('input[name="' + name + '"]:checked');
       return n ? n.value : null;
     }
-    function era() { return val('era') || '2027'; }  /* 기본값 2027(2026-12-15): 지금 임신 중인 대부분이 2027년 출생 */
+    function era() { return val('era') || '2027'; }  /* 기본값 2027(2026-12-17): 지금 임신 중인 대부분이 2027년 출생 */
 
     /* 시·도 / 시·군·구 선택 */
     if (sidoSel) {
