@@ -399,12 +399,17 @@
       var voucher = 1000000 * fetus + (fragile ? 200000 : 0);
 
       if (e === '2026') {
-        var firstMeet = (rank === '1') ? 2000000 : 3000000;
-        var parentPay = care === 'home' ? (12 * 1000000 + 12 * 500000) : (12 * 416000);
+        /* 다태아(쌍둥이 이상)는 태아마다 출생 순위를 올려 계산하고,
+           아이마다 지급되는 부모급여·아동수당도 아이 수만큼 곱한다. */
+        var firstMeet = 0;
+        for (var k = 0; k < fetus; k++) {
+          firstMeet += ((parseInt(rank, 10) + k) === 1) ? 2000000 : 3000000;
+        }
+        var parentPay = (care === 'home' ? (12 * 1000000 + 12 * 500000) : (12 * 416000)) * fetus;
         var childMonthly = REGION_TYPE[region].child + (gift ? 10000 : 0);
-        var child24 = 24 * childMonthly;
+        var child24 = 24 * childMonthly * fetus;
         var sum24 = firstMeet + voucher + parentPay + child24;
-        var sumAll = sum24 + 132 * childMonthly;
+        var sumAll = sum24 + 132 * childMonthly * fetus;
         return {
           era: '2026', rank: rank, fetus: fetus, care: care, region: region, gift: gift,
           firstMeet: firstMeet, voucher: voucher, parentPay: parentPay,
@@ -424,9 +429,9 @@
       }
       var monthly = region === 'special' ? 300000 : 200000;
       var careAdd = care === 'home' ? 300000 : 0;
-      var base24 = 24 * monthly + 24 * careAdd;
+      var base24 = (24 * monthly + 24 * careAdd) * fetus;
       var sum24 = aid + voucher + base24;
-      var sumAll = aid + voucher + 156 * monthly + 24 * careAdd;
+      var sumAll = aid + voucher + (156 * monthly + 24 * careAdd) * fetus;
       return {
         era: '2027', rank: rank, fetus: fetus, care: care, region: region, gift: false,
         aid: aid, voucher: voucher, monthly: monthly, careAdd: careAdd,
@@ -503,16 +508,16 @@
           '<tr><td>부모급여<small style="display:block;color:#66787f">0~11개월 월 100만 원 + 12~23개월 월 50만 원</small></td><td class="num">24개월</td><td class="num">' + wonU(n.parentPay) + '</td></tr>' +
           '<tr><td>아동수당<small style="display:block;color:#66787f">월 ' + comma(n.childMonthly) + '원 (' + REGION_TYPE[n.region].name + (n.gift ? ' + 상품권 1만 원' : '') + ') · 2027년 10세 미만까지</small></td><td class="num">24개월</td><td class="num">' + wonU(n.child24) + '</td></tr>' +
           '<tr class="sub"><td colspan="2"><strong>국가 지원 소계(0~23개월)</strong></td><td class="num"><strong>' + wonU(n.sum24) + '</strong></td></tr>' +
-          '<tr><td>아동수당 추가<small style="display:block;color:#66787f">25~156개월 · 2030년부터 13세 미만 기준</small></td><td class="num">132개월</td><td class="num">' + wonU(132 * n.childMonthly) + '</td></tr>' +
+          '<tr><td>아동수당 추가<small style="display:block;color:#66787f">25~156개월 · 2030년부터 13세 미만 기준</small></td><td class="num">132개월</td><td class="num">' + wonU(132 * n.childMonthly * fetus) + '</td></tr>' +
           '<tr class="total"><td colspan="2">만 13세까지 국가 지원 합계</td><td class="num">' + wonU(n.sumAll) + '</td></tr>';
       } else {
         nationalRows =
           '<tr><td>아이맞이지원금<small style="display:block;color:#66787f">현금 · 출생 후 1년간 분기 4회 · 사용처 제한 없음</small></td><td class="num">' + (rank === '1' ? '첫째' : rank === '2' ? '둘째' : '셋째 이상') + (n.region === 'special' ? ' + 우대지역 500만' : '') + '</td><td class="num">' + wonU(n.aid) + '</td></tr>' +
           '<tr><td>임신·출산 진료비<small style="display:block;color:#66787f">국민행복카드 바우처 · 태아당 100만 원 · 분만취약지 ' + (n.voucher > 1000000 * fetus ? '해당 +20만 원' : '미해당') + '</small></td><td class="num">' + (fetus === 1 ? '단태아' : fetus === 2 ? '쌍둥이' : '세쌍둥이 이상') + '</td><td class="num">' + wonU(n.voucher) + '</td></tr>' +
-          '<tr><td>아동기본수당<small style="display:block;color:#66787f">월 ' + comma(n.monthly) + '원(현금 ' + comma(n.monthly / 2) + ' + 지역사랑상품권 ' + comma(n.monthly / 2) + ') · 13세 미만</small></td><td class="num">24개월</td><td class="num">' + wonU(24 * n.monthly) + '</td></tr>' +
-          (n.careAdd ? '<tr><td>가정양육 가산금<small style="display:block;color:#66787f">0~1세 어린이집 미이용 시 월 30만 원(현금)</small></td><td class="num">24개월</td><td class="num">' + wonU(24 * n.careAdd) + '</td></tr>' : '') +
+          '<tr><td>아동기본수당<small style="display:block;color:#66787f">월 ' + comma(n.monthly) + '원(현금 ' + comma(n.monthly / 2) + ' + 지역사랑상품권 ' + comma(n.monthly / 2) + ') · 13세 미만</small></td><td class="num">24개월</td><td class="num">' + wonU(24 * n.monthly * fetus) + '</td></tr>' +
+          (n.careAdd ? '<tr><td>가정양육 가산금<small style="display:block;color:#66787f">0~1세 어린이집 미이용 시 월 30만 원(현금)</small></td><td class="num">24개월</td><td class="num">' + wonU(24 * n.careAdd * fetus) + '</td></tr>' : '') +
           '<tr class="sub"><td colspan="2"><strong>국가 지원 소계(0~23개월)</strong></td><td class="num"><strong>' + wonU(n.sum24) + '</strong></td></tr>' +
-          '<tr><td>아동기본수당 계속<small style="display:block;color:#66787f">25~155개월 · 13세 생일이 든 달의 전달까지</small></td><td class="num">132개월</td><td class="num">' + wonU(132 * n.monthly) + '</td></tr>' +
+          '<tr><td>아동기본수당 계속<small style="display:block;color:#66787f">25~155개월 · 13세 생일이 든 달의 전달까지</small></td><td class="num">132개월</td><td class="num">' + wonU(132 * n.monthly * fetus) + '</td></tr>' +
           '<tr class="total"><td colspan="2">만 13세까지 국가 지원 합계</td><td class="num">' + wonU(n.sumAll) + '</td></tr>';
       }
 
@@ -535,6 +540,8 @@
           ? '가정양육 기준입니다. 아동기본수당 월 20만 원에 0~1세 가정양육 가산금 30만 원이 더해집니다.'
           : '어린이집 이용 기준입니다. 가정양육 가산금은 없고 아동기본수당만 지급됩니다. 보육료는 별도 지원됩니다.');
 
+      var twinNote = fetus > 1 ? '<div class="note warn"><strong>다태아(쌍둥이) 기준입니다.</strong> 국가 지원은 태아마다 출생 순위를 올려 계산하고, 아이마다 지급되는 지원도 아이 수만큼 반영했습니다. 다만 지자체 지원금은 조례마다 다태아 산정 방식이 달라 아래 지자체 표와 합계는 ' + (rank === '1' ? '첫째' : rank === '2' ? '둘째' : '셋째 이상') + ' 순위 기준입니다. 쌍둥이 지자체 지원은 해당 지자체 조례를 확인하세요.</div>' : '';
+
       setHTML(out,
         '<div class="result-head"><div class="kicker">출생 후 2년(0~23개월) 통합 총액' + (where ? ' · ' + esc(where) : '') + '</div>' +
         '<div class="big-amount">' + krw(total24) + '</div>' +
@@ -552,6 +559,7 @@
         '<div class="note"><strong>지급 방식이 다릅니다.</strong> ' + (e === '2026'
           ? '첫만남이용권과 진료비는 국민행복카드 포인트로 들어가는 <em>바우처</em>, 부모급여·아동수당은 통장으로 들어오는 <em>현금</em>입니다. '
           : '아이맞이지원금과 진료비는 <em>현금·바우처</em>, 아동기본수당은 절반이 현금이고 절반은 <em>지역사랑상품권</em>입니다. ') + careNote + '</div>' +
+        twinNote +
         (care === 'daycare' && e === '2026' ? '<div class="note warn"><strong>보육료 바우처는 별도입니다.</strong> 어린이집을 다니면 0세반 월 58만 4,000원, 1세반 월 51만 5,000원의 보육료가 함께 지원됩니다. 위 합계에는 넣지 않았습니다.</div>' : '') +
         (regionTable(district, rank, district ? where + ' 지원 내역' : (s ? s.name + ' 광역 지원 내역' : '')) || '<div class="note warn"><strong>거주 지역을 선택하면 지자체 지원이 표시됩니다.</strong> 시·도와 시·군·구를 고르면 출산축하금·산후조리비·임산부 교통비와 신청처가 함께 나옵니다.</div>') +
         changeNote +
