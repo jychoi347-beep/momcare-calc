@@ -298,6 +298,21 @@
     }
     function era() { return val('era') || '2027'; }  /* 기본값 2027(2026-12-17): 지금 임신 중인 대부분이 2027년 출생 */
 
+    /* 출생 순위 표기: 다태아는 태아마다 출생 순위를 올려 나열한다. */
+    function rankLabel(rank, fetus) {
+      var r = parseInt(rank, 10) || 1;
+      if (fetus <= 1) return r === 1 ? '첫째' : r === 2 ? '둘째' : '셋째 이상';
+      var parts = [], over = 0;
+      for (var i = 0; i < fetus; i++) {
+        var o = r + i;
+        if (o === 1) parts.push('첫째');
+        else if (o === 2) parts.push('둘째');
+        else over++;
+      }
+      if (over) parts.push(over === 1 ? '셋째 이상' : '셋째 이상 ' + over + '명');
+      return parts.join(' + ');
+    }
+
     /* 시·도 / 시·군·구 선택 */
     if (sidoSel) {
       var ph = document.createElement('option');
@@ -414,8 +429,8 @@
           era: '2026', rank: rank, fetus: fetus, care: care, region: region, gift: gift,
           firstMeet: firstMeet, voucher: voucher, parentPay: parentPay,
           childMonthly: childMonthly, child24: child24, sum24: sum24, sumAll: sumAll,
-          month0: (care === 'home' ? 1000000 : 416000) + childMonthly,
-          month1: (care === 'home' ? 500000 : 0) + childMonthly,
+          month0: ((care === 'home' ? 1000000 : 416000) + childMonthly) * fetus,
+          month1: ((care === 'home' ? 500000 : 0) + childMonthly) * fetus,
           monthly: childMonthly
         };
       }
@@ -436,8 +451,8 @@
         era: '2027', rank: rank, fetus: fetus, care: care, region: region, gift: false,
         aid: aid, voucher: voucher, monthly: monthly, careAdd: careAdd,
         base24: base24, sum24: sum24, sumAll: sumAll,
-        month0: monthly / 2 + careAdd,
-        month1: monthly / 2 + careAdd
+        month0: (monthly / 2 + careAdd) * fetus,
+        month1: (monthly / 2 + careAdd) * fetus
       };
     }
 
@@ -499,23 +514,26 @@
       var total24 = n.sum24 + rs.short;
       var totalAll = n.sumAll + rs.agg;
       var where = s ? s.name + (district ? ' ' + district.name : ' (광역 지원만)') : '';
+      var many = fetus > 1;
+      var perChild = many ? '아이 1명당 ' : '';
+      var who = rankLabel(rank, fetus);
 
       var nationalRows;
       if (e === '2026') {
         nationalRows =
-          '<tr><td>첫만남이용권<small style="display:block;color:#66787f">카드 포인트(바우처) · 1회 · 출생일부터 2년 사용</small></td><td class="num">' + (rank === '1' ? '첫째' : '둘째 이상') + '</td><td class="num">' + wonU(n.firstMeet) + '</td></tr>' +
+          '<tr><td>첫만남이용권<small style="display:block;color:#66787f">카드 포인트(바우처) · 1회 · 출생일부터 2년 사용' + (many ? ' · 아이 1명당 첫째 200만·둘째 이상 300만 원' : '') + '</small></td><td class="num">' + who + '</td><td class="num">' + wonU(n.firstMeet) + '</td></tr>' +
           '<tr><td>임신·출산 진료비<small style="display:block;color:#66787f">국민행복카드 바우처 · 태아당 100만 원 · 분만취약지 ' + (n.voucher > 1000000 * fetus ? '해당 +20만 원' : '미해당') + '</small></td><td class="num">' + (fetus === 1 ? '단태아' : fetus === 2 ? '쌍둥이' : '세쌍둥이 이상') + '</td><td class="num">' + wonU(n.voucher) + '</td></tr>' +
-          '<tr><td>부모급여<small style="display:block;color:#66787f">0~11개월 월 100만 원 + 12~23개월 월 50만 원</small></td><td class="num">24개월</td><td class="num">' + wonU(n.parentPay) + '</td></tr>' +
-          '<tr><td>아동수당<small style="display:block;color:#66787f">월 ' + comma(n.childMonthly) + '원 (' + REGION_TYPE[n.region].name + (n.gift ? ' + 상품권 1만 원' : '') + ') · 2027년 10세 미만까지</small></td><td class="num">24개월</td><td class="num">' + wonU(n.child24) + '</td></tr>' +
+          '<tr><td>부모급여<small style="display:block;color:#66787f">' + perChild + '0~11개월 월 100만 원 + 12~23개월 월 50만 원</small></td><td class="num">24개월</td><td class="num">' + wonU(n.parentPay) + '</td></tr>' +
+          '<tr><td>아동수당<small style="display:block;color:#66787f">' + perChild + '월 ' + comma(n.childMonthly) + '원 (' + REGION_TYPE[n.region].name + (n.gift ? ' + 상품권 1만 원' : '') + ') · 2027년 10세 미만까지</small></td><td class="num">24개월</td><td class="num">' + wonU(n.child24) + '</td></tr>' +
           '<tr class="sub"><td colspan="2"><strong>국가 지원 소계(0~23개월)</strong></td><td class="num"><strong>' + wonU(n.sum24) + '</strong></td></tr>' +
           '<tr><td>아동수당 추가<small style="display:block;color:#66787f">25~156개월 · 2030년부터 13세 미만 기준</small></td><td class="num">132개월</td><td class="num">' + wonU(132 * n.childMonthly * fetus) + '</td></tr>' +
           '<tr class="total"><td colspan="2">만 13세까지 국가 지원 합계</td><td class="num">' + wonU(n.sumAll) + '</td></tr>';
       } else {
         nationalRows =
-          '<tr><td>아이맞이지원금<small style="display:block;color:#66787f">현금 · 출생 후 1년간 분기 4회 · 사용처 제한 없음</small></td><td class="num">' + (rank === '1' ? '첫째' : rank === '2' ? '둘째' : '셋째 이상') + (n.region === 'special' ? ' + 우대지역 500만' : '') + '</td><td class="num">' + wonU(n.aid) + '</td></tr>' +
+          '<tr><td>아이맞이지원금<small style="display:block;color:#66787f">현금 · 출생 후 1년간 분기 4회 · 사용처 제한 없음' + (many ? ' · 아이 1명당 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원' : '') + '</small></td><td class="num">' + who + (n.region === 'special' ? ' + 우대지역 ' + (many ? comma(5000000 * fetus / 10000) + '만(1명당 500만)' : '500만') : '') + '</td><td class="num">' + wonU(n.aid) + '</td></tr>' +
           '<tr><td>임신·출산 진료비<small style="display:block;color:#66787f">국민행복카드 바우처 · 태아당 100만 원 · 분만취약지 ' + (n.voucher > 1000000 * fetus ? '해당 +20만 원' : '미해당') + '</small></td><td class="num">' + (fetus === 1 ? '단태아' : fetus === 2 ? '쌍둥이' : '세쌍둥이 이상') + '</td><td class="num">' + wonU(n.voucher) + '</td></tr>' +
-          '<tr><td>아동기본수당<small style="display:block;color:#66787f">월 ' + comma(n.monthly) + '원(현금 ' + comma(n.monthly / 2) + ' + 지역사랑상품권 ' + comma(n.monthly / 2) + ') · 13세 미만</small></td><td class="num">24개월</td><td class="num">' + wonU(24 * n.monthly * fetus) + '</td></tr>' +
-          (n.careAdd ? '<tr><td>가정양육 가산금<small style="display:block;color:#66787f">0~1세 어린이집 미이용 시 월 30만 원(현금)</small></td><td class="num">24개월</td><td class="num">' + wonU(24 * n.careAdd * fetus) + '</td></tr>' : '') +
+          '<tr><td>아동기본수당<small style="display:block;color:#66787f">' + perChild + '월 ' + comma(n.monthly) + '원(현금 ' + comma(n.monthly / 2) + ' + 지역사랑상품권 ' + comma(n.monthly / 2) + ') · 13세 미만</small></td><td class="num">24개월</td><td class="num">' + wonU(24 * n.monthly * fetus) + '</td></tr>' +
+          (n.careAdd ? '<tr><td>가정양육 가산금<small style="display:block;color:#66787f">' + perChild + '0~1세 어린이집 미이용 시 월 30만 원(현금)</small></td><td class="num">24개월</td><td class="num">' + wonU(24 * n.careAdd * fetus) + '</td></tr>' : '') +
           '<tr class="sub"><td colspan="2"><strong>국가 지원 소계(0~23개월)</strong></td><td class="num"><strong>' + wonU(n.sum24) + '</strong></td></tr>' +
           '<tr><td>아동기본수당 계속<small style="display:block;color:#66787f">25~155개월 · 13세 생일이 든 달의 전달까지</small></td><td class="num">132개월</td><td class="num">' + wonU(132 * n.monthly * fetus) + '</td></tr>' +
           '<tr class="total"><td colspan="2">만 13세까지 국가 지원 합계</td><td class="num">' + wonU(n.sumAll) + '</td></tr>';
@@ -532,13 +550,14 @@
         });
       }
 
+      var manyNote = many ? ' 위 0세·1세 월 수령액은 아이 ' + fetus + '명 몫을 합한 금액입니다.' : '';
       var careNote = e === '2026'
         ? (care === 'home'
-          ? '가정양육 기준입니다. 부모급여는 0세 월 100만 원, 1세 월 50만 원이 전액 현금으로 들어옵니다.'
-          : '어린이집 이용 기준입니다. 부모급여가 보육료 바우처로 먼저 쓰이고, 0세는 월 41만 6,000원만 현금으로 남습니다(1세는 차액 없음).')
+          ? '가정양육 기준입니다. 부모급여는 ' + perChild + '0세 월 100만 원, 1세 월 50만 원이 전액 현금으로 들어옵니다.' + manyNote
+          : '어린이집 이용 기준입니다. 부모급여가 보육료 바우처로 먼저 쓰이고, 0세는 ' + perChild + '월 41만 6,000원만 현금으로 남습니다(1세는 차액 없음).' + manyNote)
         : (care === 'home'
-          ? '가정양육 기준입니다. 아동기본수당 월 20만 원에 0~1세 가정양육 가산금 30만 원이 더해집니다.'
-          : '어린이집 이용 기준입니다. 가정양육 가산금은 없고 아동기본수당만 지급됩니다. 보육료는 별도 지원됩니다.');
+          ? '가정양육 기준입니다. 아동기본수당 ' + perChild + '월 ' + comma(n.monthly) + '원에 0~1세 가정양육 가산금 30만 원이 더해집니다.' + manyNote
+          : '어린이집 이용 기준입니다. 가정양육 가산금은 없고 아동기본수당만 ' + perChild + '지급됩니다. 보육료는 별도 지원됩니다.' + manyNote);
 
       var twinNote = fetus > 1 ? '<div class="note warn"><strong>다태아(쌍둥이) 기준입니다.</strong> 국가 지원은 태아마다 출생 순위를 올려 계산하고, 아이마다 지급되는 지원도 아이 수만큼 반영했습니다. 다만 지자체 지원금은 조례마다 다태아 산정 방식이 달라 아래 지자체 표와 합계는 ' + (rank === '1' ? '첫째' : rank === '2' ? '둘째' : '셋째 이상') + ' 순위 기준입니다. 쌍둥이 지자체 지원은 해당 지자체 조례를 확인하세요.</div>' : '';
 
@@ -549,8 +568,8 @@
         '<div class="sub-amount" style="margin-top:4px">만 13세까지 국가·지자체 전체(지급 총액 기준) ' + krw(totalAll) + '</div></div>' +
         '<div class="result-body">' +
         '<div class="stat-row">' +
-        '<div class="stat"><div class="k">0세 월 수령(현금)</div><div class="v">' + manwon(n.month0) + '</div></div>' +
-        '<div class="stat"><div class="k">1세 월 수령(현금)</div><div class="v">' + manwon(n.month1) + '</div></div>' +
+        '<div class="stat"><div class="k">0세 월 수령(현금' + (many ? ' · ' + fetus + '명 합계' : '') + ')</div><div class="v">' + manwon(n.month0) + '</div></div>' +
+        '<div class="stat"><div class="k">1세 월 수령(현금' + (many ? ' · ' + fetus + '명 합계' : '') + ')</div><div class="v">' + manwon(n.month1) + '</div></div>' +
         '<div class="stat"><div class="k">바우처 합계</div><div class="v">' + manwon(n.voucher + (e === '2026' ? n.firstMeet : 0)) + '</div></div>' +
         '<div class="stat"><div class="k">지자체 지원</div><div class="v">' + short(rs.agg) + '</div></div>' +
         '</div>' +
