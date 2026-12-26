@@ -526,7 +526,7 @@
           '<tr><td>부모급여<small style="display:block;color:#66787f">' + perChild + '0~11개월 월 100만 원 + 12~23개월 월 50만 원</small></td><td class="num">24개월</td><td class="num">' + wonU(n.parentPay) + '</td></tr>' +
           '<tr><td>아동수당<small style="display:block;color:#66787f">' + perChild + '월 ' + comma(n.childMonthly) + '원 (' + REGION_TYPE[n.region].name + (n.gift ? ' + 상품권 1만 원' : '') + ') · 2027년 10세 미만까지</small></td><td class="num">24개월</td><td class="num">' + wonU(n.child24) + '</td></tr>' +
           '<tr class="sub"><td colspan="2"><strong>국가 지원 소계(0~23개월)</strong></td><td class="num"><strong>' + wonU(n.sum24) + '</strong></td></tr>' +
-          '<tr><td>아동수당 추가<small style="display:block;color:#66787f">25~156개월 · 2030년부터 13세 미만 기준</small></td><td class="num">132개월</td><td class="num">' + wonU(132 * n.childMonthly * fetus) + '</td></tr>' +
+          '<tr><td>아동수당 추가<small style="display:block;color:#66787f">24~155개월 · 2030년부터 13세 미만 기준</small></td><td class="num">132개월</td><td class="num">' + wonU(132 * n.childMonthly * fetus) + '</td></tr>' +
           '<tr class="total"><td colspan="2">만 13세까지 국가 지원 합계</td><td class="num">' + wonU(n.sumAll) + '</td></tr>';
       } else {
         nationalRows =
@@ -535,7 +535,7 @@
           '<tr><td>아동기본수당<small style="display:block;color:#66787f">' + perChild + '월 ' + comma(n.monthly) + '원(현금 ' + comma(n.monthly / 2) + ' + 지역사랑상품권 ' + comma(n.monthly / 2) + ') · 13세 미만</small></td><td class="num">24개월</td><td class="num">' + wonU(24 * n.monthly * fetus) + '</td></tr>' +
           (n.careAdd ? '<tr><td>가정양육 가산금<small style="display:block;color:#66787f">' + perChild + '0~1세 어린이집 미이용 시 월 30만 원(현금)</small></td><td class="num">24개월</td><td class="num">' + wonU(24 * n.careAdd * fetus) + '</td></tr>' : '') +
           '<tr class="sub"><td colspan="2"><strong>국가 지원 소계(0~23개월)</strong></td><td class="num"><strong>' + wonU(n.sum24) + '</strong></td></tr>' +
-          '<tr><td>아동기본수당 계속<small style="display:block;color:#66787f">25~155개월 · 13세 생일이 든 달의 전달까지</small></td><td class="num">132개월</td><td class="num">' + wonU(132 * n.monthly * fetus) + '</td></tr>' +
+          '<tr><td>아동기본수당 계속<small style="display:block;color:#66787f">24~155개월 · 13세 생일이 든 달의 전달까지</small></td><td class="num">132개월</td><td class="num">' + wonU(132 * n.monthly * fetus) + '</td></tr>' +
           '<tr class="total"><td colspan="2">만 13세까지 국가 지원 합계</td><td class="num">' + wonU(n.sumAll) + '</td></tr>';
       }
 
