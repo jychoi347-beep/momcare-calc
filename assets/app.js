@@ -1,6 +1,6 @@
 /* MomCare Calc — 맘케어 계산기
    공용 스크립트: 페이지별 계산기 로직
-   기준: 2026년 12월 24일, 대한민국 정부 정책 안내 + 2027년 확정 예산 */
+   기준: 2026년 12월 28일, 대한민국 정부 정책 안내 + 2027년 확정 예산 */
 (function () {
   'use strict';
 
@@ -543,11 +543,13 @@
       if ((district || s) && REGION_DATA.changes2027) {
         var key = (s && district) ? s.short + ' ' + district.name : '';
         var keyMetro = s ? s.name : '';
+        var changeNotes = [];
         REGION_DATA.changes2027.forEach(function (c) {
           if (c.region === key || (keyMetro && c.region === keyMetro)) {
-            changeNote = '<div class="note warn"><strong>' + esc(c.basis || '2027년 1월 1일 출생아부터 바뀝니다.') + '</strong> ' + esc(c.change) + ' 위 계산의 지자체 금액은 2026년 기준이므로, 2027년 이후 출생아·신청분은 실제 금액·조건이 달라질 수 있습니다.</div>';
+            changeNotes.push('<div class="note warn"><strong>' + esc(c.basis || '2027년 1월 1일 출생아부터 바뀝니다.') + '</strong> ' + esc(c.change) + ' 위 계산의 지자체 금액은 2026년 기준이므로, 2027년 이후 출생아·신청분은 실제 금액·조건이 달라질 수 있습니다.</div>');
           }
         });
+        changeNote = changeNotes.join('');
       }
 
       var manyNote = many ? ' 위 0세·1세 월 수령액은 아이 ' + fetus + '명 몫을 합한 금액입니다.' : '';
@@ -582,7 +584,7 @@
         (care === 'daycare' && e === '2026' ? '<div class="note warn"><strong>보육료 바우처는 별도입니다.</strong> 어린이집을 다니면 0세반 월 58만 4,000원, 1세반 월 51만 5,000원의 보육료가 함께 지원됩니다. 위 합계에는 넣지 않았습니다.</div>' : '') +
         (regionTable(district, rank, district ? where + ' 지원 내역' : (s ? s.name + ' 광역 지원 내역' : '')) || '<div class="note warn"><strong>거주 지역을 선택하면 지자체 지원이 표시됩니다.</strong> 시·도와 시·군·구를 고르면 출산축하금·산후조리비·임산부 교통비와 신청처가 함께 나옵니다.</div>') +
         changeNote +
-        (e === '2027' ? '<div class="note warn"><strong>2027년 출생아에 대한 지자체 금액은 아직 확정되지 않은 곳이 많습니다.</strong> 위 지자체 금액과 조건은 2026년 조례 기준입니다. 특히 경기도 산후조리비(50만 원)는 2027년 출생아 지원 여부가 확정되지 않았고, 조례를 개정한 지자체는 2027년 1월 1일 출생아부터 새 금액이 적용됩니다. 신청 전 주민센터에서 확인하세요.</div>' : '') +
+        (e === '2027' ? '<div class="note warn"><strong>2027년 출생아에 대한 지자체 금액은 아직 확정되지 않은 곳이 많습니다.</strong> 위 지자체 금액과 조건은 2026년 조례 기준입니다. 특히 경기도 산후조리비(50만 원)는 2027년 1월 1일 출생아부터 지원이 종료되어(2026년 12월 31일 출생아까지), 경기도 시·군 금액에 포함된 50만 원은 2027년에는 받을 수 없습니다. 조례를 개정한 지자체는 2027년 1월 1일 출생아부터 새 금액이 적용됩니다. 신청 전 주민센터에서 확인하세요.</div>' : '') +
         '<div class="note warn"><strong>지자체 금액은 2026년 조례 기준입니다.</strong> 2026년 9~12월에 확인한 조례·지자체 안내를 정리한 것으로, 조례 개정·예산 소진·거주기간 요건에 따라 달라질 수 있습니다. 신청 전 거주지 행정복지센터나 정부24 ‘행복출산’, 보조금24에서 확인하세요.</div>' +
         '<p class="disclaimer" style="margin-top:0">아동수당·아동기본수당 장기 합계는 현행 법령(2030년부터 13세 미만)과 2027년 예산안 기준 예상치입니다. 제도는 매년 바뀔 수 있습니다.</p>' +
         '</div>'
